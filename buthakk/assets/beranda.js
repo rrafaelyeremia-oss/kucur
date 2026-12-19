@@ -193,26 +193,51 @@
     });
   });
 
-  let risks = [], current = 0;
+  const places = [...window.buthakPlaces].filter(([,place]) => !place.extra);
+  const gallery = $("#places");
+  let current = 0;
   function slide(direction) {
-    if (!risks.length) return;
-    current = (current + direction + risks.length) % risks.length;
-    $("#step").textContent = "SEGMEN 0" + (current+1) + " / 0" + risks.length;
-    const title = document.createElement("h3"), description = document.createElement("p");
-    title.textContent = risks[current].name;
-    description.textContent = risks[current].hazard;
-    $("#guideSlide").replaceChildren(title,description);
+    current = (current + direction + places.length) % places.length;
+    const [key,place] = places[current];
+    const post = posts.find(p => p.key === key);
+    const photo = $("#placePhoto");
+    photo.src = "assets/pos/" + place.photo;
+    photo.alt = place.title;
+    $("#step").textContent = "LOKASI 0" + (current+1) + " / 0" + places.length;
+    const title = document.createElement("h3"), info = document.createElement("p");
+    title.textContent = place.title;
+    info.textContent = place.story || (num(post.distance/1000,2)+" km dari basecamp · "+num(Math.round(post.elevation))+" mdpl");
+    $("#guideSlide").replaceChildren(title,info);
+    $("#showPlace").dataset.point = key;
+    if (direction && !reduced && photo.animate) photo.animate([
+      {opacity:.4, transform:"translateX("+direction*4+"%) scale(1.1)"},
+      {opacity:1, transform:"none"}
+    ],{duration:360,easing:"ease-out"});
   }
+  slide(0);
   $("#prev").onclick = () => slide(-1);
   $("#next").onclick = () => slide(1);
-  $("#showSegment").onclick = () => send({ segment:current });
+  gallery.addEventListener("keydown",e => {
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+      e.preventDefault();
+      slide(e.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  let start;
+  gallery.addEventListener("touchstart",e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  },{passive:true});
+  gallery.addEventListener("touchend",e => {
+    if (!start) return;
+    const end = e.changedTouches[0], dx = end.clientX-start.clientX;
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(end.clientY-start.clientY)*1.5) slide(dx<0 ? 1 : -1);
+    start = null;
+  },{passive:true});
   window.addEventListener("message", event => {
     if (!window.ruang.samePage(event, frame.contentWindow)) return;
     if (event.data?.exit) expand(false);
     if (!Array.isArray(event.data?.risks)) return;
     ready = true;
-    risks = event.data.risks;
-    slide(0);
     send({ night:document.documentElement.classList.contains("night") });
     send({ expanded:$("#peta").classList.contains("expanded") });
     if (queued) send(queued);

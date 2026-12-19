@@ -58,9 +58,7 @@
   const dot = color => '<i class="dot" style="--dot:' + color + '"></i>';
   const esc = value => String(value ?? "—").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
   const reference = new Map(window.buthakPosts.map(post => [post.key,post]));
-  const displayName = key => ({
-    "Basecamp":"Basecamp Kucur", "Puncak":"Puncak Buthak"
-  })[key] || reference.get(key)?.name || key;
+  const displayName = key => window.buthakPlaces?.get(key)?.title || reference.get(key)?.name || key;
   const segmentName = segment => {
     const keys = segment.properties.route_checkpoint_names;
     return displayName(keys[0]) + " → " + displayName(keys.at(-1));
@@ -336,9 +334,12 @@
       const fit = Math.min(w*.72/area.width,h*(small.matches ? .27 : .55)/area.height);
       state.zoom = Math.max(1,Math.min(32,fit/baseScale));
     }
+    const place = point && window.buthakPlaces?.get(f.key);
     $("#content").innerHTML = `
       <p class="eyebrow">${point ? "Titik jalur" : "Segmen " + p.segment_order}</p>
       <h2>${esc(title)}</h2>
+      ${place ? `<img class="place-photo" src="assets/pos/${place.photo}" alt="${esc(place.title)}">` : ""}
+      ${place?.story ? `<p>${esc(place.story)}</p>` : ""}
       ${point ? '<p class="note">Segmen jalur · ' + esc(segmentName(segment)) + '</p>' : ""}
       <span class="risk">${dot(classify(p,"risk")[1])} Risiko ${esc(p.risiko_kls)} · ${num(p.skor_hirarc)}/25</span>
       <h3>Bahaya utama</h3><p>${esc(p.bahaya_utama)}</p>

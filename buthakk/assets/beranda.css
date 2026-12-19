@@ -158,15 +158,19 @@ td a:hover { text-decoration:underline }
 .guide { display:grid; grid-template-columns: .9fr 1.1fr; align-items:center; gap:9% }
 .guide figure { position:relative; min-height:480px; height:100%; overflow:hidden; display:flex; align-items:flex-end; border-radius:24px; isolation:isolate; background:#2a1e38; color:white }
 .guide img,.guide figure::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2 }
-.guide figure::after { content:""; background:linear-gradient(transparent 14%, #1a1128da 70%,#1c1229); z-index:-1 }
+.guide figure::after { content:""; background:linear-gradient(transparent 18%, #1a11284d 42%,#1c1229 98%); z-index:-1 }
 figcaption { width:100%; padding:clamp(22px,3vw,40px) }
-.slide-controls { gap:10px; margin-bottom:20px }
+.slide-controls { position:absolute; inset:18px 18px auto; gap:8px }
+.slide-controls button,#step { background:#21152dc9; color:white }
+#step { padding:7px 12px; border-radius:20px }
 .slide-controls button { width:40px; height:40px; border-radius:50%; border:1px solid #fff9; display:grid; place-items:center }
 .slide-controls button:hover { background:#ffffff30 }
 #step { margin-right:auto; font-size:.83rem; font-weight:600; letter-spacing:.12em }
-#guideSlide h3 { font:normal 2rem/1.1 var(--serif); letter-spacing:-.035em }
-#guideSlide p { margin-block:12px 22px; min-height:3.1em; color:#f3e8f0 }
-#showSegment { color:#ffd495 }
+#places { touch-action:pan-y pinch-zoom; min-height:clamp(470px,60vh,620px); padding-top:160px }
+#places figcaption { background:linear-gradient(transparent,#1c1229c9 25%,#1c1229); padding-top:50px }
+#guideSlide h3 { font:normal clamp(1.5rem,2.3vw,2rem)/1.15 var(--serif); letter-spacing:-.035em; text-wrap:balance }
+#guideSlide p { margin-block:12px 22px; color:#f3e8f0; line-height:1.5 }
+#showPlace { color:#ffd495 }
 .faq { margin-block:26px 32px; border-top:1px solid var(--line) }
 details { border-bottom:1px solid var(--line) }
 summary { font-weight:600; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:15px; padding:18px 0 }

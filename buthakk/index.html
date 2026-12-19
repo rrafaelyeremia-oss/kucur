@@ -12,6 +12,7 @@
   <script src="assets/alam.js" defer></script>
   <script src="assets/jejak.js" defer></script>
   <script src="assets/acuan.js" defer></script>
+  <script src="assets/pos.js" defer></script>
   <script src="assets/kurva.js" defer></script>
   <script src="assets/beranda.js" defer></script>
 </head>
@@ -155,16 +156,16 @@
     </section>
 
     <section class="wrap block guide" id="panduan">
-      <figure class="reveal">
-        <img src="buthak-bg-659201940.webp" alt="Jalan setapak di antara pepohonan di punggungan Buthak" loading="lazy">
+      <figure class="reveal" id="places" aria-label="Informasi dari Basecamp Kelor" aria-roledescription="galeri" tabindex="0">
+        <img id="placePhoto" src="assets/pos/basecamp.jpg" alt="Basecamp Kelor / Kucur" loading="lazy">
         <figcaption>
           <div class="slide-controls">
             <span id="step"></span>
-            <button id="prev" aria-label="Segmen sebelumnya"><i data-icon="back"></i></button>
-            <button id="next" aria-label="Segmen selanjutnya"><i data-icon="arrow"></i></button>
+            <button id="prev" aria-label="Lokasi sebelumnya"><i data-icon="back"></i></button>
+            <button id="next" aria-label="Lokasi selanjutnya"><i data-icon="arrow"></i></button>
           </div>
           <div id="guideSlide" aria-live="polite"></div>
-          <a href="#peta" id="showSegment" class="plain-link">Lihat segmen di peta<i data-icon="arrow"></i></a>
+          <a href="#peta" id="showPlace" data-point="Basecamp" class="plain-link">Lihat titik di peta<i data-icon="arrow"></i></a>
         </figcaption>
       </figure>
       <div class="reveal">
