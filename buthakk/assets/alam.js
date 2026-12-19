@@ -63,7 +63,7 @@
       );
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = night ? "#0b1019" : "#f4f5f6";
+    if (meta) meta.content = night ? "#1b2a3d" : "#fbf6eb";
     const frame = document.querySelector("#gis");
     if (frame) {
       // Keep the embedded map in step with the snapshot used by the transition.
@@ -85,7 +85,7 @@
   let nightState = false, running = null;
   function setNight(night, animate) {
     nightState = night;
-    if (!animate || reduced) { paintTheme(night); return; }
+    if (!animate || reduced || document.querySelector("#summitWalk")) { paintTheme(night); return; }
     const btn = document.querySelector("[data-theme-btn]");
     const box = btn?.getBoundingClientRect();
     const x = box?.width ? box.left + box.width / 2 : innerWidth - 42;

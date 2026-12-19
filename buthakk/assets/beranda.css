@@ -55,10 +55,21 @@ h1 em { color:#c2d6ee; font:400 .74em/1.15 var(--display); letter-spacing:.05em 
 .scroll-link { gap:14px; font-size:.84rem; font-weight:500 }
 .scroll-link .icon { padding:10px; height:42px; width:42px; border:1px solid #fffa; border-radius:50%; transition:translate .25s }
 .scroll-link:hover .icon { translate:0 4px }
-.night .hero { background:radial-gradient(ellipse at 20% 35%,#172337,#090b10 65%) }
-.night .hero::before { background:linear-gradient(0deg,#07090d,transparent 21%),linear-gradient(180deg,#0b1019,transparent 30%) }
-.night .intro h1 em { color:#e9decb }
-.night .scene::before { background:none }
+/* A warm dawn fades into the original blue evening sky. */
+:root:not(.night) .hero { background:radial-gradient(ellipse at 75% 45%,#ffda90,#fff0cf 45%,#fff6e6 85%); color:var(--ink) }
+:root:not(.night) .hero::before { background:linear-gradient(0deg,#33251e 0%,#412c20ea 11%,transparent 26%),linear-gradient(#fff3d8,transparent 28%) }
+:root:not(.night) .scene::before { background:none }
+:root:not(.night) .intro :is(.eyebrow,em) { color:var(--orange) }
+:root:not(.night) .intro-text { color:#51402e }
+:root:not(.night) .actions .primary { color:white; background:var(--brand); box-shadow:0 5px 18px #8f441e30 }
+:root:not(.night) .secondary { color:var(--ink); border-color:#80502f; background:#fff8e6a8 }
+:root:not(.night) .stats .icon { color:#ffda93 }
+:root:not(.night) #places figcaption { background:linear-gradient(transparent,#312119de 25%,#312119) }
+:root:not(.night) .guide figure::after { background:linear-gradient(transparent 18%,#38231740 42%,#312119 98%) }
+:root:not(.night) :is(.slide-controls button,#step) { background:#382317d6 }
+@media (prefers-reduced-motion:no-preference) {
+  .hero,.intro :is(.eyebrow,em,p) { transition:color .6s }
+}
 
 /* Map, profile, and guide */
 .block { padding-block:clamp(56px,6vw,100px) }
@@ -179,8 +190,9 @@ footer { border-top:1px solid var(--line); padding-block:32px }
 @media(max-width:760px) {
   .hero-inner { height:auto; padding-bottom:calc(57vw + 166px); justify-content:flex-start }
   .scene { width:100%; top:auto; bottom:calc(138px - 45vw); transform:none }
-  .scene>img,#summitWalk { mask-image:linear-gradient(transparent 31%,#000 45%); -webkit-mask-image:linear-gradient(transparent 31%,#000 45%) }
+  .scene>img,#summitWalk { mask-image:linear-gradient(transparent 28%,#000 39%); -webkit-mask-image:linear-gradient(transparent 28%,#000 39%) }
   .scene::before { display:none }
+  :root:not(.night) .hero::before { background:linear-gradient(0deg,#33251e 0,#412c20 102px,transparent 158px) }
   .hero::before,.night .hero::before { background:linear-gradient(0deg,#080c13,transparent 124px) }
   .intro { width:100%; padding-top:calc(var(--nav-h) + 30px); margin:0 }
   h1 { font-size:clamp(48px,10vw,68px) }

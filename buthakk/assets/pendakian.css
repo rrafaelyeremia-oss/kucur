@@ -14,9 +14,10 @@ h1 { font:500 clamp(2.2rem,4vw,3.6rem)/1.16 var(--display); letter-spacing:.005e
 .layout { display:grid; grid-template-columns:minmax(280px, .8fr) minmax(515px,1.4fr); gap:clamp(18px,2vw,34px); align-items:start }
 .route,.panel { border-radius:24px; overflow:hidden }
 .route { position:sticky; top:22px; height:clamp(520px,63vh,665px); display:flex; align-items:end; isolation:isolate; color:#fff9ee; background:#0b0d11 }
-.route img,.route::before { position:absolute; width:100%; height:100%; inset:0; object-fit:cover; object-position:50% 75%; z-index:-2 }
+.route :is(img,canvas),.route::before { position:absolute; width:100%; height:100%; inset:0; object-fit:cover; object-position:50% 75%; z-index:-2 }
 .route::before { content:""; z-index:-1; background:linear-gradient(170deg,transparent 25%, #07101d66 48%,#09111eef 85%) }
-.night .route img { filter:brightness(.88) saturate(.75) }
+:root:not(.night) .route { background:#392518 }
+:root:not(.night) .route::before { background:linear-gradient(170deg,transparent 32%,#38241577 52%,#301f15fa 82%) }
 .route>div { padding:clamp(24px,3vw,42px); width:100% }
 .route .eyebrow { color:#eadbc2; font-size:.68rem; gap:6px }
 .route h2 { font-size:clamp(2.1rem,3.15vw,3.2rem); line-height:1.08; text-wrap:balance }
@@ -113,7 +114,8 @@ footer .plain-link { font-size:.85rem }
   .top .brand { margin-right:auto }
   .layout { grid-template-columns:1fr }
   .route { position:relative; top:0; height:166px }
-  .route img { left:auto; width:54%; object-position:50% 60%; mask-image:linear-gradient(90deg,transparent,#000 30%) }
+  .route :is(img,canvas) { left:auto; width:54%; object-position:50% 60%; mask-image:linear-gradient(90deg,transparent,#000 30%) }
+  :root:not(.night) .route::before { background:linear-gradient(90deg,#392518,#392518bb 52%,transparent) }
   .route::before { background:linear-gradient(90deg,#080e19f2, #080e1999 52%,transparent) }
   .route .eyebrow, .route .plain-link { display:none }
   .route h2 { font-size:2rem }
