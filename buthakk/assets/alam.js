@@ -176,6 +176,25 @@
     }).catch(() => { if (status) status.textContent = "Peta belum tersimpan untuk akses luring"; });
   } else if (status) status.textContent = "Gunakan HTTPS atau localhost untuk akses luring";
 
+  // Animate on entry without hiding content when scrolling quickly or printing.
+  if (!reduced && "IntersectionObserver" in window && Element.prototype.animate) {
+    const reveal = new IntersectionObserver(entries => {
+      for (const {target,isIntersecting} of entries) {
+        if (!isIntersecting || target.matches(":focus-within")) continue;
+        target.animate([
+          {opacity:0, translate:"0 16px"},
+          {opacity:1, translate:"0 0"}
+        ], {duration:650, easing:"ease"});
+      }
+    });
+    const sections = [
+      ".reveal", ".profile-box", ".route", ".stage", "#availability", "#lookup",
+      "#receipt > .details", "#logistics", "#payment", "#letter", "#drawer > section",
+      "#login", ".metrics", "#dashboard .panel", "footer"
+    ];
+    document.querySelectorAll(sections.join(",")).forEach(el => reveal.observe(el));
+  }
+
   // Interactive pointer trail: alternating left/right boot prints stamped along the cursor path.
   if (!reduced) {
     const trail = document.createElement("canvas");
