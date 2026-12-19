@@ -88,8 +88,6 @@
   window.appState = state;
   let w, h, dpr, baseScale, origin, loaded = false, pending = false;
   let labels = [];
-  let touchTrail = [];
-  let trailFrame = 0;
   const scale = () => state.zoom * baseScale;
   const offsetY = () => small.matches && state.selected ? h * .30 : h / 2;
   function project([x,y]) {
@@ -210,40 +208,11 @@
       ctx.fillText(name,left+width/2,top+12);
       labels.push({ left,top,width,f });
     }
-    drawTouchTrail();
     const meters = [1,2,5,10,20,50,100,200,500,1000,2000,5000].filter(m => m*s < w*.26 && m*s < 120).pop() || 1;
     $("#scale").style.width = meters*s + "px";
     $("#scale").textContent = meters >= 1000 ? meters/1000 + " km" : meters + " m";
     $("#zoomIn").disabled = state.zoom >= 32;
     $("#zoomOut").disabled = state.zoom <= .5;
-  }
-  function drawTouchTrail() {
-    const now = performance.now();
-    touchTrail = touchTrail.filter(point => now - point.t < 850);
-    if (!touchTrail.length) { trailFrame = 0; return; }
-    ctx.save();
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.lineCap = ctx.lineJoin = "round";
-    ctx.beginPath();
-    touchTrail.forEach((point,index) => index ? ctx.lineTo(point.x,point.y) : ctx.moveTo(point.x,point.y));
-    const age = now - touchTrail[touchTrail.length-1].t;
-    ctx.globalAlpha = Math.max(.12,1-age/900);
-    ctx.strokeStyle = "#fff7e8";
-    ctx.lineWidth = 8;
-    ctx.stroke();
-    ctx.strokeStyle = "#00aeb4";
-    ctx.lineWidth = 4;
-    ctx.stroke();
-    const tip = touchTrail[touchTrail.length-1];
-    ctx.beginPath();
-    ctx.arc(tip.x,tip.y,7,0,Math.PI*2);
-    ctx.fillStyle = "#00aeb4";
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = "#fff7e8";
-    ctx.stroke();
-    ctx.restore();
-    if (!trailFrame) trailFrame = requestAnimationFrame(() => { trailFrame = 0; redraw(); });
   }
   function priority(point) {
     if (point === state.selected) return 4;
@@ -408,12 +377,6 @@
   function gestures() {
     const pointers = new Map();
     let moved = false, start;
-    const rememberTouch = p => {
-      const now = performance.now();
-      const last = touchTrail[touchTrail.length-1];
-      if (!last || Math.hypot(p[0]-last.x,p[1]-last.y) >= 4) touchTrail.push({ x:p[0], y:p[1], t:now });
-      redraw();
-    };
     const position = e => {
       const r = canvas.getBoundingClientRect();
       return [e.clientX-r.left,e.clientY-r.top];
@@ -428,10 +391,6 @@
       const p = position(e);
       canvas.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,p);
-      if (e.pointerType === "touch") {
-        if (pointers.size === 1) { touchTrail = []; rememberTouch(p); }
-        else touchTrail = [];
-      }
       moved = pointers.size > 1;
       start = p;
       $("#coordReadout").textContent = coordinates(unproject(...p));
@@ -441,8 +400,6 @@
       $("#coordReadout").textContent = coordinates(unproject(x,y));
       const previous = pointers.get(e.pointerId);
       if (!previous) return;
-      if (e.pointerType === "touch" && pointers.size === 1) rememberTouch([x,y]);
-      else if (pointers.size > 1) touchTrail = [];
       if (!moved && Math.hypot(x-start[0],y-start[1]) < 5) return;
       moved = true;
       if (pointers.size === 2) {
@@ -462,7 +419,7 @@
       if (feature) show(feature);
       else closeDetails();
     };
-    canvas.onpointercancel = e => { pointers.delete(e.pointerId); touchTrail = []; redraw(); };
+    canvas.onpointercancel = e => pointers.delete(e.pointerId);
     canvas.addEventListener("wheel", event => {
       if (embed && !document.documentElement.classList.contains("expanded") && !event.ctrlKey) return;
       event.preventDefault();

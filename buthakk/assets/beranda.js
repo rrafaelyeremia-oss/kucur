@@ -41,12 +41,11 @@
   if (!reduced && "IntersectionObserver" in window) {
     const reveal = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.remove("waiting");
-        reveal.unobserve(entry.target);
+        entry.target.classList.toggle("waiting", !entry.isIntersecting);
       }
-    });
-    document.querySelectorAll(".reveal").forEach(el => {
+    }, { rootMargin:"0px 0px -5% 0px" });
+    document.querySelectorAll(".reveal, .profile-box").forEach(el => {
+      el.classList.add("reveal");
       el.classList.add("waiting");
       reveal.observe(el);
     });

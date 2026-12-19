@@ -177,8 +177,7 @@
   } else if (status) status.textContent = "Gunakan HTTPS atau localhost untuk akses luring";
 
   // Interactive pointer trail: alternating left/right boot prints stamped along the cursor path.
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
-  if (!reduced && finePointer.matches) {
+  if (!reduced) {
     const trail = document.createElement("canvas");
     trail.className = "cursor-trail";
     trail.setAttribute("aria-hidden", "true");
@@ -246,13 +245,13 @@
       const dx = e.clientX - last.x, dy = e.clientY - last.y;
       const distance = Math.hypot(dx, dy);
       if (distance < 1.5) return;
-      acc += distance;
       const angle = Math.atan2(dy, dx);
-      if (acc >= STEP) {
-        acc = 0;
+      // Interpolate fast swipes so prints keep the desktop stride.
+      for (let step = STEP - acc; step <= distance; step += STEP) {
         foot = -foot;
-        stamp(e.clientX, e.clientY, angle, foot);
+        stamp(last.x + dx * step / distance, last.y + dy * step / distance, angle, foot);
       }
+      acc = (acc + distance) % STEP;
       last = { x:e.clientX, y:e.clientY, t:now };
       if (!raf) raf = requestAnimationFrame(draw);
     }
@@ -266,7 +265,24 @@
       acc = STEP;
       move({ clientX:e.clientX + .01, clientY:e.clientY });
     }, { passive:true });
-    document.documentElement.addEventListener("pointerleave", () => { last = null; }, { passive:true });
-    addEventListener("blur", () => { last = null; });
+    function resetTrail() {
+      last = null;
+      acc = 0;
+    }
+    // Touch events continue during native scrolling after pointercancel.
+    const passive = { passive:true, capture:true };
+    addEventListener("touchstart", event => {
+      resetTrail();
+      if (event.touches.length === 1) move(event.touches[0]);
+    }, passive);
+    addEventListener("touchmove", event => {
+      if (event.touches.length === 1 && last) move(event.touches[0]);
+    }, passive);
+    addEventListener("touchend", resetTrail, passive);
+    addEventListener("touchcancel", resetTrail, passive);
+    root.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse") resetTrail();
+    }, { passive:true });
+    addEventListener("blur", resetTrail);
   }
 })();
