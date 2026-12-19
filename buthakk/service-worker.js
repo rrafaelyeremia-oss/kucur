@@ -1,9 +1,11 @@
 "use strict";
 
-const SHELL_CACHE = "buthak-navigator-shell-v29";
+const SHELL_CACHE = "buthak-navigator-shell-v30";
 const root = new URL("./", self.registration.scope);
 const mapPage = new URL("buthak-hirarc-gis.html", root);
 const files = [
+  "assets/lora-latin-wght-normal.woff2", "assets/lora-latin-wght-italic.woff2",
+  "assets/plus-jakarta-sans-latin-wght-normal.woff2",
   "buthak-hirarc-gis.html", "buthak-bg-659201940.webp", "assets/mwl.png", "assets/basecamp-kelor.png",
   "assets/alam.css", "assets/alam.js", "assets/jejak.js", "assets/acuan.js", "assets/peta.css", "assets/peta.js",
   "buthak_3d_landcover.png", "buthak_3d_landcover.json",

@@ -1,8 +1,20 @@
+@font-face {
+  font-family:"Lora"; font-style:normal; font-weight:400 700; font-display:swap;
+  src:url("lora-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Lora"; font-style:italic; font-weight:400 700; font-display:swap;
+  src:url("lora-latin-wght-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family:"Plus Jakarta Sans"; font-weight:200 800; font-display:swap;
+  src:url("plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+}
 :root {
   --paper:#f7efe4; --surface:#fffbf3; --ink:#2e2437; --muted:#6d5f6b; --soft:#f0e6da;
   --line:#e2d5c6; --brand:#8a3d5a; --orange:#b05a2a; --accent:#e3a45c;
-  --serif:Georgia,"Times New Roman",serif;
-  font:16px/1.55 "Segoe UI",system-ui,sans-serif;
+  --serif:"Lora",Georgia,serif;
+  font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;
   color:var(--ink); background:var(--paper); color-scheme:light;
 }
 :root.night {

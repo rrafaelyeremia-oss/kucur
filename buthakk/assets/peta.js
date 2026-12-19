@@ -184,7 +184,7 @@
       spot(state.gps,state.accuracy*s,"#2387ee26","#2387ee88");
       spot(state.gps,8,"#2387ee","white");
     }
-    ctx.font = '600 12px "Segoe UI",sans-serif';
+    ctx.font = '600 12px "Plus Jakarta Sans",sans-serif';
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     // Give endpoint and main post names priority over nearby water sources.
@@ -340,10 +340,10 @@
       <p class="eyebrow">${point ? "Titik jalur" : "Segmen " + p.segment_order}</p>
       <h2>${esc(title)}</h2>
       ${point ? '<p class="note">Segmen jalur · ' + esc(segmentName(segment)) + '</p>' : ""}
-      <span class="risk">${dot(classify(p,"risk")[1])} ${esc(p.risiko_kls)} · HIRARC ${num(p.skor_hirarc)}/25</span>
+      <span class="risk">${dot(classify(p,"risk")[1])} Risiko ${esc(p.risiko_kls)} · ${num(p.skor_hirarc)}/25</span>
       <h3>Bahaya utama</h3><p>${esc(p.bahaya_utama)}</p>
       <dl>${metrics.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <p class="note">Data awal HIRARC. Pastikan kondisi jalur dengan pengelola. Cabang OSM dihitung dari ujung jalan dalam radius 30 m dari jalur OSM 3D.</p>
+      <p class="note">Skor risiko masih berdasarkan data awal. Pastikan kondisi jalur dengan pengelola. Cabang OSM dihitung dari ujung jalan dalam radius 30 m dari jalur OSM 3D.</p>
       <button class="btn primary" id="overview">Lihat seluruh jalur</button>`;
     $("#popup").hidden = false;
     $("#popup").scrollTop = 0;
@@ -591,6 +591,7 @@
   });
 
   async function init() {
+    document.fonts?.ready.then(redraw);
     const data = await load();
     addBase("landcover", data.landcover, "buthak_3d_landcover.png");
     state.segments = data.segments.features;

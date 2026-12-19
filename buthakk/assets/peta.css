@@ -54,7 +54,7 @@ canvas:active { cursor:grabbing }
 .tool:hover,.zoom button:hover,#jump:hover { background:var(--soft) }
 .zoom :disabled { opacity:.45; cursor:default }
 .map-footer { bottom:0; width:100%; justify-content:space-between; padding:8px 16px; font:12px Consolas,monospace; color:white; background:#241829bf; pointer-events:none }
-#credit { font:11px "Segoe UI",sans-serif; pointer-events:auto }
+#credit { font:11px "Plus Jakarta Sans",sans-serif; pointer-events:auto }
 #credit:hover { text-decoration:underline }
 @media(max-width:560px) {
   #credit { position:absolute; bottom:100%; right:0; padding:2px 9px; background:#241829bf; border-radius:6px 0 0; font-size:10px }
