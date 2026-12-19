@@ -7,15 +7,15 @@
   src:url("plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
 }
 :root {
-  --paper:#fbf6eb; --surface:#fffdf7; --ink:#33281f; --muted:#695a49; --soft:#f3e9d7;
-  --line:#dfd2bc; --brand:#8f441e; --orange:#914718; --accent:#bc6526;
+  --paper:#ffda90; --surface:#ffecbc; --ink:#33281f; --muted:#594328; --soft:#ffdf9e;
+  --line:#cc984d; --brand:#8f441e; --orange:#914718; --accent:#a34a14;
   --display:"Oswald","Arial Narrow",sans-serif;
   font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;
   color:var(--ink); background:var(--paper); color-scheme:light;
 }
 :root.night {
-  --paper:#1b2a3d; --surface:#243951; --ink:#f6f1e8; --muted:#b7c5d7; --soft:#304760;
-  --line:#47617d; --brand:#406489; --orange:#d7e4f4; --accent:#bcd6ef; color-scheme:dark;
+  --paper:#19283d; --surface:#263d59; --ink:#f6f1e8; --muted:#c7d8ed; --soft:#304d6d;
+  --line:#526f90; --brand:#385e87; --orange:#d7e4f4; --accent:#bcd6ef; color-scheme:dark;
 }
 * { box-sizing:border-box }
 body, p, h1, h2, h3, figure, dl, dd { margin:0 }
@@ -63,8 +63,8 @@ dialog form { position:absolute; top:12px; right:12px }
 @keyframes appear { from { opacity:0; transform:translateY(12px) } }
 @media(hover:hover) {
   .btn:hover { transform:translateY(-2px); box-shadow:0 5px 18px #17293c26 }
-  .primary:hover, .sop:hover { background:#426489 }
-  .icon-btn:hover { background:#809bb42b }
+  .primary:hover, .sop:hover { background:color-mix(in srgb,var(--brand),black 15%) }
+  .icon-btn:hover { background:color-mix(in srgb,var(--brand) 16%,transparent) }
   .plain-link:hover { text-decoration:underline; text-underline-offset:4px }
 }
 @keyframes theme-iris { from { clip-path:circle(0 at var(--vx) var(--vy)) } to { clip-path:circle(150vmax at var(--vx) var(--vy)) } }
@@ -72,8 +72,8 @@ dialog form { position:absolute; top:12px; right:12px }
   :root { view-transition-name:root }
   ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal }
 }
-.theme-veil { position:fixed; inset:0; z-index:9999; pointer-events:none; background:radial-gradient(circle at var(--vx) var(--vy), #354d66 0, #1b2a3d 58%, #050910 100%); animation:theme-iris .68s cubic-bezier(.42,0,.24,1) both }
-.theme-veil.to-day { background:radial-gradient(circle at var(--vx) var(--vy), #fffdf9 0, #fbf6eb 58%, #f8d497 100%) }
+.theme-veil { position:fixed; inset:0; z-index:9999; pointer-events:none; background:radial-gradient(circle at var(--vx) var(--vy), #354d66 0, #19283d 58%, #050910 100%); animation:theme-iris .68s cubic-bezier(.42,0,.24,1) both }
+.theme-veil.to-day { background:radial-gradient(circle at var(--vx) var(--vy), #fff0c1 0, #ffda90 58%, #ffbd61 100%) }
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after { animation:none!important; transition:none!important; scroll-behavior:auto!important }
   .theme-veil { display:none }

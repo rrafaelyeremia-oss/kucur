@@ -14,7 +14,7 @@
 #progress { position:absolute; bottom:-2px; background:var(--accent); width:100%; height:3px; transform-origin:left; transform:scaleX(0) }
 
 /* Keep the photo and animated silhouette aligned. */
-.hero { position:relative; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 10% 22%,#354d66,#1b2a3d 47%,#090b10 90%); color:#fffaf1 }
+.hero { position:relative; overflow:hidden; isolation:isolate; background:radial-gradient(ellipse at 10% 22%,#354d66,#19283d 47%,#090b10 90%); color:#fffaf1 }
 .hero-inner { position:relative; height:clamp(710px,100svh,max(64vw,760px)); display:flex; flex-direction:column; justify-content:center; pointer-events:none }
 .hero-inner :is(a,h1,p,dl) { pointer-events:auto }
 .scene { position:absolute; width:min(56vw,max(610px,90svh)); aspect-ratio:736/1308; right:0; top:46%; transform:translateY(-59%); z-index:-1 }
@@ -56,13 +56,13 @@ h1 em { color:#c2d6ee; font:400 .74em/1.15 var(--display); letter-spacing:.05em 
 .scroll-link .icon { padding:10px; height:42px; width:42px; border:1px solid #fffa; border-radius:50%; transition:translate .25s }
 .scroll-link:hover .icon { translate:0 4px }
 /* A warm dawn fades into the original blue evening sky. */
-:root:not(.night) .hero { background:radial-gradient(ellipse at 75% 45%,#ffda90,#fff0cf 45%,#fff6e6 85%); color:var(--ink) }
-:root:not(.night) .hero::before { background:linear-gradient(0deg,#33251e 0%,#412c20ea 11%,transparent 26%),linear-gradient(#fff3d8,transparent 28%) }
+:root:not(.night) .hero { background:radial-gradient(ellipse at 75% 45%,#fff0c1,var(--paper) 55%,#ffcf77 100%); color:var(--ink) }
+:root:not(.night) .hero::before { background:linear-gradient(0deg,#33251e 0%,#412c20ea 11%,transparent 26%),linear-gradient(var(--paper),transparent 28%) }
 :root:not(.night) .scene::before { background:none }
 :root:not(.night) .intro :is(.eyebrow,em) { color:var(--orange) }
 :root:not(.night) .intro-text { color:#51402e }
 :root:not(.night) .actions .primary { color:white; background:var(--brand); box-shadow:0 5px 18px #8f441e30 }
-:root:not(.night) .secondary { color:var(--ink); border-color:#80502f; background:#fff8e6a8 }
+:root:not(.night) .secondary { color:var(--ink); border-color:#80502f; background:#ffecbcac }
 :root:not(.night) .stats .icon { color:#ffda93 }
 :root:not(.night) #places figcaption { background:linear-gradient(transparent,#312119de 25%,#312119) }
 :root:not(.night) .guide figure::after { background:linear-gradient(transparent 18%,#38231740 42%,#312119 98%) }
@@ -70,6 +70,14 @@ h1 em { color:#c2d6ee; font:400 .74em/1.15 var(--display); letter-spacing:.05em 
 @media (prefers-reduced-motion:no-preference) {
   .hero,.intro :is(.eyebrow,em,p) { transition:color .6s }
 }
+
+#navbar:not(.scrolled):not(.open) { background:transparent; border-bottom:0 }
+.hero,.foothills { --ridge:#33251e; --hill:#a45e32; --mist:#e29f54 }
+.night :is(.hero,.foothills) { --ridge:#080c13; --hill:#0e192a; --mist:#132238 }
+.hero::after { content:""; pointer-events:none; position:absolute; inset:0; background:linear-gradient(var(--paper),transparent 22%,transparent 91%,var(--ridge)); z-index:-1 }
+.foothills { height:clamp(36px,4vw,72px); background:linear-gradient(var(--mist),var(--paper)); position:relative }
+.foothills::before,.foothills::after { content:""; position:absolute; inset:-1px 0 0; background:var(--hill); clip-path:polygon(0 0,100% 0,100% 49%,86% 81%,68% 52%,52% 80%,41% 60%,25% 90%,8% 53%,0 69%) }
+.foothills::after { background:var(--ridge); clip-path:polygon(0 0,100% 0,100% 27%,91% 34%,81% 58%,64% 29%,57% 35%,46% 21%,31% 50%,23% 39%,13% 60%,0 29%) }
 
 /* Map, profile, and guide */
 .block { padding-block:clamp(56px,6vw,100px) }
