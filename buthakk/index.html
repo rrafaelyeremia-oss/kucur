@@ -39,46 +39,41 @@
   <main>
     <section id="beranda" class="hero">
       <div class="scene">
-        <img src="assets/panorama-buthak.png" alt="" fetchpriority="high">
+        <img src="assets/pendaki-buthak.png" width="736" height="1308" alt="Ilustrasi pendaki di atas tebing menghadap lembah dan pegunungan" fetchpriority="high">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs>
+            <!-- Map the print's paper, sage ink and ochre sun to night tones. -->
+            <filter id="moonlight" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+              <feColorMatrix type="saturate" values="0" result="tone"/>
+              <feComponentTransfer in="tone" result="landscape">
+                <feFuncR type="table" tableValues=".025 .065 .14 .25 .35 .16 .12"/>
+                <feFuncG type="table" tableValues=".045 .11 .20 .31 .41 .19 .13"/>
+                <feFuncB type="table" tableValues=".09 .17 .29 .42 .51 .34 .25"/>
+              </feComponentTransfer>
+              <feColorMatrix in="SourceGraphic" type="matrix" values="
+                1.6 0 -1.6 0 -.13
+                1.5 0 -1.5 0 -.13
+                1.0 0 -1.0 0 -.08
+                0   0   0  1 0" result="gold"/>
+              <feComposite in="landscape" in2="gold" operator="arithmetic" k2="1" k3="1"/>
+            </filter>
+          </defs>
+        </svg>
         <div class="night-sky" aria-hidden="true">
-          <svg class="night-cloud" viewBox="0 0 480 210" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="cloud-shadow" x2="0.22" y2="1">
-                <stop stop-color="#544963"/>
-                <stop offset=".58" stop-color="#302941"/>
-                <stop offset=".89" stop-color="#42384f"/>
-                <stop offset="1" stop-color="#877184"/>
-              </linearGradient>
-              <filter id="cloud-edge" x="-15%" y="-30%" width="130%" height="160%" color-interpolation-filters="sRGB">
-                <feTurbulence type="fractalNoise" baseFrequency=".024 .042" numOctaves="4" seed="22" result="noise"/>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="33" xChannelSelector="R" yChannelSelector="G"/>
-                <feGaussianBlur stdDeviation="1.6"/>
-              </filter>
-            </defs>
-            <g filter="url(#cloud-edge)">
-              <path fill="#473b59" opacity=".38" d="M0 112Q40 100 73 106Q85 82 112 91Q134 62 155 80Q169 45 206 55Q237 10 279 49Q311 35 332 74Q368 54 395 84L480 94V125L0 132Z"/>
-              <path fill="url(#cloud-shadow)" d="M0 145Q60 127 95 131Q105 103 134 110Q154 74 179 85C183 54 227 48 240 75Q266 54 289 90Q307 83 324 102Q352 97 372 117L480 128Q398 144 314 145Q274 161 243 162Q198 179 141 166Q109 169 88 154Z"/>
-              <path fill="#241e36" opacity=".53" d="M43 132Q98 114 144 132Q157 101 197 116Q223 83 254 114Q273 107 299 122L388 130Q314 138 269 149Q185 142 164 157Z"/>
-              <path fill="#453950" opacity=".66" d="M12 171Q59 163 88 168Q101 152 122 159Q154 133 188 153L297 151Q227 160 180 171Q105 174 76 180Z"/>
-            </g>
-          </svg>
-          <span class="moon-sky"></span>
           <span class="moon-haze"></span>
-          <span class="moon"></span>
           <span class="headlamp-beam"></span>
-          <span class="headlamp-glow"></span>
           <span class="headlamp"></span>
         </div>
         <div class="trail" role="group" aria-label="Pintasan ke titik pada peta dari ilustrasi jalur">
-          <svg viewBox="0 0 1881 836" preserveAspectRatio="none" aria-hidden="true">
-            <path id="path" d="M965 607 C991 576 1046 598 1065 567 S1072 553 1113 543 S1153 503 1196 503 Q1278 505 1284 472 C1285 449 1348 452 1376 416 C1396 391 1488 388 1474 357 C1468 338 1407 345 1417 314 S1461 283 1454 262 Q1445 241 1463 211"/>
+          <svg viewBox="0 0 736 1308" aria-hidden="true">
+            <path id="path" d="M654 902 Q610 881 548 875 T431 848 Q380 830 413 810 T509 799 Q595 804 618 767 Q645 742 591 735 T501 687"/>
             <use href="#path"></use>
           </svg>
-          <a class="pin first" href="#peta" data-point="Basecamp" style="--x:51.3%;--y:72.6%"><span>Basecamp Kucur</span></a>
-          <a class="pin" href="#peta" data-point="Pos 1" style="--x:59.17%;--y:64.95%"><span>Pos 1</span></a>
-          <a class="pin" href="#peta" data-point="Pos 3" style="--x:68.26%;--y:56.46%"><span>Pos 3 Gunung Malang</span></a>
-          <a class="pin" href="#peta" data-point="Pos 5" style="--x:78.36%;--y:42.7%"><span>Pos 5</span></a>
-          <a class="pin peak" href="#peta" data-point="Puncak" style="--x:77.78%;--y:25.24%"><span><i data-icon="flag"></i>Puncak Buthak</span></a>
+          <a class="pin first" href="#peta" data-point="Basecamp" style="--x:88.86%;--y:68.96%"><span>Basecamp Kucur</span></a>
+          <a class="pin" href="#peta" data-point="Pos 1" style="--x:58.56%;--y:64.83%"><span>Pos 1</span></a>
+          <a class="pin" href="#peta" data-point="Pos 3" style="--x:69.16%;--y:61.09%"><span>Pos 3 Gunung Malang</span></a>
+          <a class="pin" href="#peta" data-point="Pos 5" style="--x:83.97%;--y:58.64%"><span>Pos 5</span></a>
+          <a class="pin peak" href="#peta" data-point="Puncak" style="--x:68.07%;--y:52.52%"><span><i data-icon="flag"></i>Puncak Buthak</span></a>
         </div>
       </div>
       <div class="wrap hero-inner">

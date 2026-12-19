@@ -13,49 +13,36 @@
 #navbar.scrolled, #navbar.open { background:color-mix(in srgb,var(--paper), transparent 7%); box-shadow:0 1px 0 #3a25401a; backdrop-filter:blur(18px) }
 #progress { position:absolute; bottom:-2px; background:var(--accent); width:100%; height:3px; transform-origin:left; transform:scaleX(0) }
 
-/* Layer the route on the same image plane, including when the panorama crops on phones. */
-.hero { position:relative; overflow:hidden; isolation:isolate; background:#f7e9d7; color:#33243a }
+/* The poster and its route share the original 736 × 1308 coordinate system. */
+.hero { position:relative; overflow:hidden; isolation:isolate; background:#f0f0e8; color:#18392e }
 .hero-inner { position:relative; height:clamp(710px,100svh,max(64vw,760px)); display:flex; flex-direction:column; justify-content:center; pointer-events:none }
 .hero-inner :is(a,h1,p,dl) { pointer-events:auto }
-.scene { position:absolute; width:106%; height:min(96%,56vw); right:-1%; bottom:0; z-index:-1 }
-.scene img { width:100%; height:100%; object-fit:fill }
-.scene>img, .scene::before, .hero::before, .trail, .trail>svg { position:absolute; inset:0; width:100%; height:100% }
-.scene>img { mask-image:linear-gradient(transparent,#000 17%); user-select:none }
-.scene::before, .hero::before { content:""; pointer-events:none }
-.scene::before { z-index:1; background:linear-gradient(180deg,transparent 69%,#33203f80 85%,#241530f2),radial-gradient(ellipse 59% 67% at 16% 29%,#fff3dda3, #fff0df59 60%,transparent 91%) }
-.hero::before { background:linear-gradient(180deg,#fdf3e4d9,transparent 17%); z-index:-1 }
+.scene { position:absolute; width:min(56vw,max(640px,90svh)); aspect-ratio:736/1308; right:0; top:41%; transform:translateY(-46%); z-index:-1 }
+.scene>img,.night-sky,.trail,.trail>svg { position:absolute; inset:0; width:100%; height:100% }
+.scene>img { user-select:none; pointer-events:none; mask-image:linear-gradient(90deg,transparent,#000 24%); -webkit-mask-image:linear-gradient(90deg,transparent,#000 24%) }
+.hero::before { content:""; pointer-events:none; position:absolute; inset:0; background:linear-gradient(0deg,#132d29 0%,#132d29ed 9%,transparent 25%),linear-gradient(180deg,#f7efe4 0%,transparent 21%) }
 .trail { z-index:3 }
-.trail>svg { fill:none; stroke-linecap:round; stroke-dasharray:5 7; stroke-width:2.5; stroke:#ffe9c9; filter:drop-shadow(0 1px 2px #2b1b33); pointer-events:none }
-.night-sky { position:absolute; inset:0; z-index:2; opacity:0; transition:opacity .9s ease; pointer-events:none }
+.trail>svg { fill:none; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px #251a2d88); pointer-events:none }
+.night .scene>img { filter:url(#moonlight) }
+.night-sky { opacity:0; transition:opacity .65s ease; pointer-events:none; background:radial-gradient(1px 1px at 40% 42%,#fff9de 75%,transparent) 0 0/14% 8%,radial-gradient(1.3px 1.3px at 67% 21%,#ffebbc 70%,transparent) 0 0/23% 13%; mask-image:linear-gradient(transparent 17%,black 30%,black 44%,transparent 53%) }
 .night .night-sky { opacity:1 }
-.night-cloud { position:absolute; left:55%; top:11%; width:24%; height:21%; overflow:visible;
-  mask-image:linear-gradient(90deg,transparent,#000 31%,#000 69%,transparent) }
-.moon, .moon-sky, .moon-haze, .headlamp-beam, .headlamp-glow { position:absolute; border-radius:50% }
-/* Only the lit crescent is painted; the unlit side is left as sky so no dark disc shows. */
-.moon { left:59.7%; top:30.2%; width:5.2vmin; height:5.2vmin; translate:-50% -50%; border-radius:50%; z-index:4; background:radial-gradient(circle at 34% 30%,#fffaf0,#f7e6c0 55%,#e8cd9b); -webkit-mask:radial-gradient(circle at 70% 33%,transparent 42%,#000 45%); mask:radial-gradient(circle at 70% 33%,transparent 42%,#000 45%); filter:drop-shadow(0 0 7px #ffe6b3d9) drop-shadow(0 0 20px #ffd79a59) }
-/* Sky-toned patch washes the leftover painted sun into the night sky behind the crescent. */
-.moon-sky { left:59.7%; top:30.2%; width:11vmin; height:11vmin; translate:-50% -50%; z-index:3; background:radial-gradient(circle,#6f6381fa 0 36%,#6b5f7e88 60%,#675b7a00 84%); filter:blur(3px) }
-.moon-haze { left:59.7%; top:30.2%; width:26vmin; height:26vmin; translate:-50% -50%; z-index:2; background:radial-gradient(circle,#ffe9c54d,#ffd9a81a 45%,transparent 68%); mix-blend-mode:screen; animation:moon-breathe 9s ease-in-out infinite }
-/* Hiker head sits at ~84.1% / 58.1% and faces the summit on the left, so the headlamp is on the head with its beam ahead-left. */
-.headlamp { position:absolute; left:84.1%; top:58.1%; width:1.7vmin; height:1.05vmin; translate:-50% -50%; border-radius:.35vmin; background:linear-gradient(90deg,#110d19,#34283a 62%,#5d4348); box-shadow:0 1px 3px #0007 }
-.headlamp::after { content:""; position:absolute; left:-20%; top:50%; width:44%; height:160%; translate:0 -50%; border-radius:50%; background:#fff3cd; box-shadow:0 0 6px #ffe8b0,0 0 14px #ffd68f }
-.headlamp-glow { left:83.6%; top:58.1%; width:8vmin; height:8vmin; translate:-50% -50%; background:radial-gradient(circle,#ffe2a45c,#ffc9781f 46%,transparent 70%); animation:torch-flicker 4.2s ease-in-out infinite }
-.headlamp-beam { left:83.6%; top:58.1%; width:34vmin; height:15vmin; translate:-100% -50%; transform-origin:100% 50%; transform:rotate(6deg); clip-path:polygon(100% 48%,100% 52%,0 100%,0 0); background:linear-gradient(270deg,#ffe9bfc4,#ffdf9f4d 42%,transparent 84%); filter:blur(4px); opacity:.55; animation:torch-sweep 7s ease-in-out infinite }
-@keyframes moon-breathe { 50% { opacity:.55; scale:1.12 } }
-@keyframes torch-flicker { 50% { opacity:.62; scale:1.06 } }
-@keyframes torch-sweep { 50% { transform:rotate(3deg) } }
-.trail>svg>path { stroke:#4a2f3f; stroke-width:4.5; stroke-opacity:.35 }
-.trail use { stroke:#fff1da }
+.moon-haze,.headlamp,.headlamp-beam { position:absolute; pointer-events:none }
+.moon-haze { left:79%; top:44.6%; width:42%; aspect-ratio:1; translate:-50% -50%; background:radial-gradient(circle,#fff7d74d,transparent 69%); animation:moon-breathe 8s ease-in-out infinite }
+.headlamp { left:31%; top:43.82%; translate:-50% -50%; width:1.15%; aspect-ratio:1; border-radius:50%; background:#fff6ce; box-shadow:0 0 6px 2px #fbe4ab,0 0 17px 4px #ffc45f80 }
+.headlamp-beam { left:31%; top:43.82%; width:34%; height:8%; translate:0 -50%; clip-path:polygon(0 48%,100% 0,100% 100%,0 52%); background:linear-gradient(90deg,#ffeaba85,transparent); transform-origin:left center; animation:torch-sweep 7s ease-in-out infinite }
+@keyframes moon-breathe { 50% { opacity:.55; scale:1.1 } }
+@keyframes torch-sweep { 50% { transform:rotate(5deg) } }
 .pin { --d:12px; position:absolute; top:var(--y); left:var(--x); width:42px; height:42px; transform:translate(-50%,-50%); display:grid; place-items:center; border-radius:50% }
 .pin::before { content:""; width:var(--d); height:var(--d); box-sizing:border-box; border:3px solid #fff6ea; border-radius:50%; background:#c2612f; box-shadow:0 0 0 4px #ffedc940,0 1px 7px #2c1b35; transition:transform .2s }
 .pin.peak, .pin.first { --d:16px }
 .pin.peak::after { content:""; position:absolute; width:16px; height:16px; border-radius:50%; box-shadow:0 0 0 1px #fffcee; animation:pulse 3s infinite }
 @keyframes pulse { to { transform:scale(2.2); opacity:0 } }
 .pin span { position:absolute; left:50%; bottom:100%; transform:translate(-50%,4px); opacity:0; display:flex; align-items:center; gap:7px; background:#2c1b35e8; color:#fff6ea; padding:7px 13px; border-radius:18px; box-shadow:0 2px 8px #2a1b3326; font-size:.78rem; white-space:nowrap; font-weight:600; transition:.25s; pointer-events:none }
-.pin.peak span { opacity:1; transform:translate(-50%,-6px) }
+.pin.peak span { opacity:1; left:auto; right:50%; transform:translate(12px,-3px) }
 .pin.peak .icon { color:#ffc47a }
-.pin.peak span::after { content:""; position:absolute; top:100%; left:50%; width:1px; height:18px; background:#4b2c3f }
-.pin.first span { opacity:1; bottom:auto; top:100%; transform:translate(-50%,-3px) }
+.pin.peak span::after { content:""; position:absolute; top:100%; right:12px; width:1px; height:18px; background:#4b2c3f }
+.pin.first span { opacity:1; bottom:auto; top:100%; left:auto; right:0; transform:none }
+.pin[data-point="Pos 5"] span { left:auto; right:0; transform:none }
 .pin:is(:hover,:focus-visible) { z-index:2 }
 .pin:is(:hover,:focus-visible)::before { transform:scale(1.3) }
 .pin:is(:hover,:focus-visible) span { opacity:1; background:#4a2142; margin-bottom:3px }
@@ -91,9 +78,7 @@ h1 em { color:#8c3d63; font-size:.94em; letter-spacing:-.055em }
 .night :is(.intro-text,.intro .eyebrow,h1 em) { color:var(--ink) }
 .night h1 em { color:#e5a9d8 }
 .night .intro .eyebrow { color:#f0b97b }
-.night .scene img { filter:brightness(.58) saturate(.8) hue-rotate(214deg) sepia(.18) }
-.night .scene::before { background:linear-gradient(90deg,#1c142fed,transparent 80%),linear-gradient(0deg,#120d20,transparent 42%) }
-.night .hero::before { background:linear-gradient(#1f1732,transparent 27%) }
+.night .hero::before { background:linear-gradient(0deg,#100e20 0%,#100e20ed 9%,transparent 25%),linear-gradient(180deg,#171222,transparent 21%) }
 .night .secondary { border-color:#fff9; background:#2d2140a8 }
 
 /* Map, profile, and guide */
@@ -188,7 +173,6 @@ footer { border-top:1px solid var(--line); padding-block:32px }
   .navbar nav { gap:16px; font-size:.9rem }
   .navbar nav a { font-size:.88rem }
   .intro-text { max-width:24em }
-  .scene { height:min(95%,66vw); width:114%; right:-3% }
   .pin.first span { display:none }
   .pin.first:is(:focus-visible,:hover) span { display:flex }
 }
@@ -213,15 +197,15 @@ footer { border-top:1px solid var(--line); padding-block:32px }
   .stats dd { font-size:.84rem }
   .guide { gap:6% }
   .guide figure { min-height:430px }
-  .scene { width:122%; right:-5%; height:69vw }
-  .scene::before { background:linear-gradient(0deg,#251630f5,transparent 27%), radial-gradient(ellipse 56% 74% at 28% 15%,#f7e9d7 20%,transparent) }
   .hero-inner { height:clamp(680px,89svh,780px) }
 }
 @media(max-width:760px) {
-  .hero-inner { height:clamp(760px,100svh,910px); justify-content:flex-start }
-  .scene { width:155%; height:57%; right:-8% }
-  .scene>img { mask-image:linear-gradient(transparent,#000 23%) }
-  .scene::before { background:linear-gradient(0deg,#211430fa 3%,#2a1b39c2 18%,transparent 34%) }
+  .hero-inner { height:auto; padding-bottom:calc(65vw + 150px); justify-content:flex-start }
+  .scene { width:100%; top:auto; bottom:calc(130px - 55vw); transform:none }
+  .scene>img { mask-image:linear-gradient(transparent 26%,#000 33%); -webkit-mask-image:linear-gradient(transparent 26%,#000 33%) }
+  .night-sky { mask-image:linear-gradient(transparent 29%,black 36%,black 44%,transparent 53%) }
+  .hero::before { background:linear-gradient(0deg,#132d29 0%,#132d29ed 78px,transparent 185px) }
+  .night .hero::before { background:linear-gradient(0deg,#100e20 0%,#100e20ed 78px,transparent 185px) }
   .intro { width:100%; padding-top:calc(var(--nav-h) + 30px); margin:0 }
   h1 { font-size:clamp(48px,10vw,68px) }
   .intro .eyebrow { font-size:.69rem; margin-bottom:16px }
@@ -271,11 +255,6 @@ footer { border-top:1px solid var(--line); padding-block:32px }
   .nav-actions { gap:2px }
   .nav-actions button, .nav-actions .sop { min-height:38px; width:38px; height:38px; padding:0; font-size:1rem }
   .sop span { position:absolute; clip-path:inset(50%); width:1px; overflow:hidden }
-  .scene { width:187%; height:53%; right:-11% }
-  .scene::before { background:linear-gradient(0deg,#201330 3%,#2a1b39d6 22%,transparent 41%) }
-  .scene>img { mask-image:linear-gradient(transparent,#000 22%) }
-  .pin.peak span { bottom:72% }
-  .pin.first span { top:auto; bottom:100%; transform:translate(-62%,1px) }
   .intro { padding-top:calc(var(--nav-h) + 4svh) }
   h1 { font-size:11.8vw; line-height:1.06 }
   .intro-text { font-size:.95rem; max-width:24em; margin:17px 0 20px }
@@ -285,8 +264,6 @@ footer { border-top:1px solid var(--line); padding-block:32px }
   .stats dd { font-size:.71rem }
   .stats b { font-size:1.26rem }
   .hero-foot { bottom:19px }
-  .scene { height:calc(100% - 359px) }
-  .night .scene::before { background:linear-gradient(0deg,#150f24,transparent 50%) }
   .note { font-size:.79rem }
 }
 @media(max-width:380px) {
@@ -296,7 +273,4 @@ footer { border-top:1px solid var(--line); padding-block:32px }
   .stats b { font-size:1.1rem }
   .stats dd { font-size:.65rem }
   .intro { padding-top:86px }
-  .scene { width:217%; right:-15%; height:51% }
-  .pin.first span { display:none }
-  .pin.first:is(:focus-visible,:hover) span { transform:translate(-25%,0) }
 }
