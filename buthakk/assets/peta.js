@@ -151,12 +151,12 @@
     }
     const layers = state.layers;
 
-    line(layers.route.path,"#241530ab",4);
+    line(layers.route.path,"#0a1323ab",4);
     line(layers.route.path,"#ffeccfd0",1.8);
     const visible = state.segments.filter(active);
     for (const f of visible) {
       if (f === state.selected) line(f.path,"#ffefd6",12);
-      line(f.path,"#2a1a33",8);
+      line(f.path,"#0a1625",8);
     }
     for (const f of visible) {
       const width = state.style === "width" ? 2.5 + f.properties.lebar_m*2.5 : 4.5;
@@ -175,9 +175,9 @@
     }
     labels = [];
     const posts = state.points.filter(p => layers.posts.show || p === state.selected);
-    for (const point of posts) spot(point.xy,5.4,"#fff1dc","#3b2340");
+    for (const point of posts) spot(point.xy,5.4,"#fff1dc","#1c3047");
     const selected = posts.find(p => p === state.selected);
-    if (selected) spot(selected.xy,8,"#e98536","#fff");
+    if (selected) spot(selected.xy,8,"#dab878","#fff");
     if (state.gps) {
       spot(state.gps,state.accuracy*s,"#2387ee26","#2387ee88");
       spot(state.gps,8,"#2387ee","white");
@@ -200,9 +200,9 @@
       if (top === undefined) continue;
       ctx.beginPath();
       ctx.roundRect(left,top,width,24,7);
-      ctx.fillStyle = f === state.selected ? "#ae511d" : "#2b1a35e8";
+      ctx.fillStyle = f === state.selected ? "#345775" : "#0c1929e8";
       ctx.fill();
-      ctx.fillStyle = "#fff6ea";
+      ctx.fillStyle = "#fdf7ea";
       ctx.fillText(name,left+width/2,top+12);
       labels.push({ left,top,width,f });
     }

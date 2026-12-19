@@ -11,24 +11,6 @@
   const boot = svg("g", {fill:"currentColor", stroke:"var(--rim)", "stroke-width":1.25,"stroke-linejoin":"round","stroke-dasharray":"none"});
   boot.append(svg("path",{d:"M-7 1C-10-7-9-17-2-18C6-19 10-12 8-5L5 2L0 1Z M-6 6L5 6L6 13Q6 18 0 18Q-7 18-7 13Z"}));
   boot.append(svg("path",{d:"M-6-11L0-14L6-11M-7-6L0-9L7-6M-6-1L0-4L5-1M-6 10H5M-5 14H5",fill:"none","stroke-width":1.7}));
-  const path = document.querySelector(".trail #path");
-  if (path) {
-    const route = path.parentNode;
-    const length = path.getTotalLength();
-    const steps = svg("g",{style:"color:var(--accent);--rim:var(--surface)"});
-    for (let i=20, side=1; i<length-10; i+=27,side*=-1) {
-      const a = path.getPointAtLength(i), b = path.getPointAtLength(i+2);
-      const mark = boot.cloneNode(true);
-      const angle = Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;
-      mark.setAttribute("transform",`translate(${a.x} ${a.y}) rotate(${angle}) translate(${4*side} 0) scale(${side*.46} .46)`);
-      steps.append(mark);
-      if (!reduced.matches && mark.animate) {
-        mark.animate([{opacity:.45},{opacity:1,offset:.12},{opacity:.45,offset:.4},{opacity:.45}],
-          {duration:4200,delay:i/length*3200,iterations:Infinity});
-      }
-    }
-    route.replaceChildren(steps);
-  }
 
   const opts = {passive:true,capture:true};
   let direction = 1, previousY = scrollY;

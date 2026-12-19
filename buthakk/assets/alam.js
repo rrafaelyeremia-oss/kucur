@@ -63,7 +63,7 @@
       );
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = night ? "#171222" : "#f7efe4";
+    if (meta) meta.content = night ? "#0b1019" : "#f4f5f6";
     const frame = document.querySelector("#gis");
     if (frame) {
       // Keep the embedded map in step with the snapshot used by the transition.

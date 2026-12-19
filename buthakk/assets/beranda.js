@@ -122,11 +122,11 @@
     }).join("");
     chart.innerHTML = `
       <defs><linearGradient id="slope" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#8a4f7d" stop-opacity=".6"/><stop offset="1" stop-color="#e3a45c" stop-opacity=".08"/>
+        <stop stop-color="#799ac1" stop-opacity=".6"/><stop offset="1" stop-color="#6687ae" stop-opacity=".08"/>
       </linearGradient></defs>
       ${grid}${labels}
       <polygon fill="url(#slope)" points="48,${height-32} ${polyline} ${width-10},${height-32}"/>
-      <polyline points="${polyline}" fill="none" stroke="#8a4d6e" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="${polyline}" fill="none" stroke="#638ab9" stroke-width="2" stroke-linejoin="round"/>
       ${posts.map(p => `<circle r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2" cx="${x(p.distance)}" cy="${y(p.elevation)}"><title>${p.name} · ${num(p.elevation)} mdpl</title></circle>`).join("")}
       <path id="markerLine" stroke="var(--orange)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <circle id="marker" r="6" fill="var(--orange)" stroke="var(--surface)" stroke-width="2"/>`;
