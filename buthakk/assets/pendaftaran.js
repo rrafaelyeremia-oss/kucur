@@ -20,7 +20,7 @@
     $("#availability").hidden = online;
     $("#connection").textContent = localFile
       ? "Pendaftaran dan pengecekan status hanya tersedia melalui server."
-      : "Server pendaftaran belum terhubung. Periksa koneksi dan coba lagi.";
+      : "Pendaftaran online dan cek status belum tersedia di situs ini. Silakan hubungi Basecamp Kelor untuk informasi pendaftaran.";
     $("#localServer").hidden = !localFile;
     if (localFile) $("#localServer").hash = location.hash;
     signup.inert = $("#lookup").inert = $("#draftTools").inert = !online;

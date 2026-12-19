@@ -40,6 +40,19 @@
 
   function paintTheme(night, spin) {
     root.classList.toggle("night", night);
+    const logo = night ? "assets/basecamp-kelor.png" : "assets/mwl.png";
+    const favicon = document.querySelector('link[rel="icon"]');
+    if (favicon) favicon.href = logo;
+    document.title = document.title.replace(/ · (MWL|Basecamp Kelor)$/, night ? " · Basecamp Kelor" : " · MWL");
+    document.querySelectorAll(".brand").forEach(brand => {
+      const image = brand.querySelector("img");
+      const name = brand.querySelector("[data-brand-name]");
+      if (image) {
+        image.src = logo;
+        image.alt = "";
+      }
+      if (name) name.textContent = night ? name.dataset.night : name.dataset.day;
+    });
     for (const btn of document.querySelectorAll("[data-theme-btn]")) {
       btn.innerHTML = icon(night ? "sun" : "moon");
       btn.title = night ? "Mode siang" : "Mode malam";
@@ -146,7 +159,7 @@
     if (status) status.textContent = "Berkas lokal · Buthak via Kucur";
   } else if ("serviceWorker" in navigator && window.top === window) {
     if (status) status.textContent = "Menyiapkan peta luring…";
-    navigator.serviceWorker.register("buthak-luring.js").then(async registration => {
+    navigator.serviceWorker.register("service-worker.js").then(async registration => {
       const sw = registration.installing || registration.waiting;
       if (sw) {
         await new Promise((resolve, reject) => {

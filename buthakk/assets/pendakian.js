@@ -49,7 +49,7 @@
         "Belum ada konfirmasi dari server. Coba lagi dengan isian yang sama agar pengajuan tidak tercatat dua kali." :
         "Layanan pendaftaran tidak terjangkau. Periksa koneksi atau buka server pendaftaran.");
     }
-    if (!response.ok) throw Error(data.error || "Permintaan belum berhasil.");
+    if (!response.ok) throw Object.assign(Error(data.error || "Permintaan belum berhasil."), {status:response.status});
     return data;
   }
   function wasteRows(checklist) {

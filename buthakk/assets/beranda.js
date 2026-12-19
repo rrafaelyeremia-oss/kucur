@@ -66,13 +66,13 @@
   // Links in the offline copy open the local registration service when it is running.
   // Only an availability check crosses origins. No form data is sent from file:.
   if (location.protocol === "file:") {
-    const local = "http://127.0.0.1:8787/";
+    const local = "http://127.0.0.1:8788/";
     fetch(local + "api/pendakian/ready", { cache:"no-store", credentials:"omit", signal:AbortSignal.timeout(2000) })
       .then(response => response.ok && response.json())
       .then(data => {
         if (!data?.available || data.service !== "ruang-peta") return;
-        for (const link of document.querySelectorAll('a[href^="buthak-pendaftaran.html"],a[href="buthak-pengelola.html"]')) {
-          link.href = local + link.getAttribute("href").replace("buthak-pendaftaran.html","pendaftaran.html").replace("buthak-pengelola.html","pengelola.html");
+        for (const link of document.querySelectorAll('a[href^="pendaftaran.html"]')) {
+          link.href = local + link.getAttribute("href");
         }
       }).catch(() => {});
   }
@@ -231,6 +231,6 @@
   });
   frame.contentWindow.postMessage({ requestRisks:true }, "*");
   if (new URLSearchParams(location.search).get("embed") === "1") {
-    location.replace("buthak-peta-risiko.html?embed=1");
+    location.replace("buthak-hirarc-gis.html?embed=1");
   }
 })();

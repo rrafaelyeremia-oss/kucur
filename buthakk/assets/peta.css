@@ -107,7 +107,68 @@ canvas:active { cursor:grabbing }
   .bar { gap:5px }
 }
 @media(max-height:420px) {
-  .key { display:none }
   .zoom { top:auto; bottom:42px; flex-direction:row }
   .zoom button+button { border-top:0; border-left:1px solid var(--line) }
+}
+/* Compact mobile map controls while keeping labels, legend and cursor visible. */
+@media(max-width:790px) {
+  header { min-height:56px; padding:7px 12px }
+  header .brand { display:flex; align-items:center; gap:8px; font-size:1.02rem }
+  header .brand img { display:block; width:35px; height:35px }
+  header .brand small { display:block; color:var(--muted); font-size:.62rem; line-height:1.1 }
+  header .sop { width:39px; min-height:39px; padding:0; display:grid; place-items:center; font-size:0 }
+  header .sop .icon { width:18px; height:18px; margin:0 }
+  .app { min-height:0; --side:min(88vw,350px) }
+  .bar { top:10px; left:10px; gap:6px; max-width:calc(100% - 70px) }
+  .tool,#jump,.zoom button { height:42px; min-height:42px }
+  #jump { flex:1 1 130px; width:auto; min-width:0; font-size:.83rem; padding-inline:8px }
+  #menuBtn { flex:0 0 42px; width:42px; padding:0; font-size:0 }
+  #menuBtn .icon { width:19px; height:19px }
+  #gpsBtn { flex:0 0 42px; width:42px; padding:0 }
+  #gpsBtn .icon { width:19px; height:19px }
+  #gpsBtn span { display:none }
+  .zoom { top:63px; right:10px }
+  .zoom button { width:38px; height:38px }
+  .key { bottom:53px; left:10px; max-width:calc(100% - 20px); gap:5px 9px; padding:8px 10px; font-size:.72rem; border-radius:10px }
+  .key span { gap:5px }
+  .key .dot { width:8px; height:8px }
+  .map-footer { min-height:30px; padding:5px 8px; font-size:9px; gap:7px }
+  #coordReadout { max-width:42%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+  #scale { font-size:9px }
+  #drawer { width:min(88vw,350px); padding-bottom:env(safe-area-inset-bottom) }
+  .tabs { padding:7px 8px }
+  .tabs button { min-height:42px; font-size:.88rem }
+  #drawer section { padding:12px }
+  .row { min-height:54px; gap:8px }
+  .row b { font-size:.91rem }
+  .row small { font-size:.77rem }
+  #popup { inset:auto 0 0; max-height:min(56dvh,440px); width:auto; overflow:auto; padding:14px 16px calc(18px + env(safe-area-inset-bottom)); border-radius:18px 18px 0 0 }
+  #closePopup { position:sticky; z-index:1; top:0; float:right; margin:-7px -8px 0 0 }
+  #content h2 { font-size:1.4rem; margin-bottom:9px }
+  #content h3 { margin:12px 0 4px }
+  #content .eyebrow { font-size:.7rem; margin:0 30px 5px 0 }
+  #content .risk { font-size:.8rem }
+  #content dl { margin-top:8px }
+  #content dl div { gap:10px; padding:7px 0; font-size:.83rem }
+  #content dt { white-space:normal; flex:1 }
+  #content dd { max-width:58%; overflow-wrap:anywhere }
+  #content .note { font-size:.76rem; margin:8px 0 }
+  #content .btn { margin-top:12px }
+  #mapStatus,#loading { max-width:calc(100% - 32px); width:max-content; text-wrap:pretty; top:18%; padding:11px 14px; font-size:.9rem }
+}
+@media(max-width:380px) {
+  .bar { max-width:calc(100% - 62px); gap:5px }
+  #jump { flex-basis:112px; font-size:.77rem }
+  #menuBtn,#gpsBtn { flex-basis:38px; width:38px }
+  #key { bottom:48px }
+  header .brand small { display:none }
+}
+@media(max-height:480px) and (max-width:790px) {
+  .key { bottom:46px }
+  .zoom { top:58px }
+  #popup { max-height:52dvh }
+}
+@media(pointer:coarse) {
+  canvas { cursor:grab }
+  canvas:active { cursor:grabbing }
 }
