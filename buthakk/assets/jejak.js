@@ -15,12 +15,12 @@
   if (path) {
     const route = path.parentNode;
     const length = path.getTotalLength();
-    const steps = svg("g",{style:"color:#fff1d9;--rim:#452537"});
+    const steps = svg("g",{style:"color:var(--accent);--rim:var(--surface)"});
     for (let i=20, side=1; i<length-10; i+=27,side*=-1) {
       const a = path.getPointAtLength(i), b = path.getPointAtLength(i+2);
       const mark = boot.cloneNode(true);
       const angle = Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+90;
-      mark.setAttribute("transform",`translate(${a.x} ${a.y}) rotate(${angle}) translate(${5*side} 0) scale(${side*.58} .58)`);
+      mark.setAttribute("transform",`translate(${a.x} ${a.y}) rotate(${angle}) translate(${4*side} 0) scale(${side*.46} .46)`);
       steps.append(mark);
       if (!reduced.matches && mark.animate) {
         mark.animate([{opacity:.45},{opacity:1,offset:.12},{opacity:.45,offset:.4},{opacity:.45}],
@@ -39,19 +39,19 @@
   layer.style.cssText = "position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9998;contain:strict";
   document.body.append(layer);
   function stamp(x,y,degrees) {
-    if (layer.childElementCount >= 18) layer.firstChild.remove();
+    if (layer.childElementCount >= 9) layer.firstChild.remove();
     side *= -1;
     const night = document.documentElement.classList.contains("night");
-    const print = svg("svg",{viewBox:"-12 -21 24 42",width:24,height:42});
-    print.style.cssText = `position:absolute;left:${x-12}px;top:${y-21}px;color:${night?"#ffe0ac":"#462239"};--rim:${night?"#392137":"#fff0cb"};filter:drop-shadow(0 2px 2px #24102655);transform:rotate(${degrees}deg) translateX(${side*11}px) scaleX(${side})`;
+    const print = svg("svg",{viewBox:"-12 -21 24 42",width:16,height:28});
+    print.style.cssText = `position:absolute;left:${x-8}px;top:${y-14}px;color:var(${night?"--accent":"--brand"});--rim:var(--paper);opacity:.72;transform:rotate(${degrees}deg) translateX(${side*8}px) scaleX(${side})`;
     print.append(boot.cloneNode(true));
     layer.append(print);
     if (!print.animate || reduced.matches) {
       setTimeout(()=>print.remove(),550);
       return;
     }
-    const fade = print.animate([{opacity:.65,scale:"1.25"},{opacity:1,scale:"1",offset:.08},
-      {opacity:1,offset:.48},{opacity:0,scale:".82"}],{duration:1550});
+    const fade = print.animate([{opacity:.72,scale:"1.04"},{opacity:.66,scale:"1",offset:.32},
+      {opacity:0,scale:".86"}],{duration:1050});
     fade.onfinish = () => print.remove();
   }
   function reset() { last = null; stride = 0; }
@@ -63,9 +63,9 @@
     } else {
       const dx=x-last.x, dy=y-last.y, dist=Math.hypot(dx,dy);
       const angle=Math.atan2(dy,dx)*180/Math.PI+90;
-      for (let step=52-stride; step<=dist; step+=52)
+      for (let step=64-stride; step<=dist; step+=64)
         stamp(last.x+dx*step/dist,last.y+dy*step/dist,angle);
-      stride=(stride+dist)%52;
+      stride=(stride+dist)%64;
     }
     last={x,y,t:now};
     lastInput=now;
@@ -108,12 +108,12 @@
     direction=Math.sign(delta);
     if (reduced.matches || touching || performance.now()-lastInput<90) return;
     travel+=Math.abs(delta);
-    const count=Math.min(3,Math.floor(travel/60));
-    travel%=60;
+    const count=Math.min(2,Math.floor(travel/80));
+    travel%=80;
     const slots=Math.max(2,Math.floor(innerHeight*.58/54));
     for(let i=0;i<count;i++){
       const offset=innerHeight*.22+54*(lane++%slots);
-      stamp(innerWidth-36,direction>0?offset:innerHeight-offset,direction>0?180:0);
+      stamp(innerWidth-24,direction>0?offset:innerHeight-offset,direction>0?180:0);
     }
   },opts);
 
