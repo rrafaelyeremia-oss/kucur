@@ -31,8 +31,8 @@
   }
 
   const opts = {passive:true,capture:true};
-  let direction = 1, previousY = scrollY, travel = 0, lane = 0;
-  let last, stride = 0, side = 1, touching = false, lastInput = -Infinity;
+  let direction = 1, previousY = scrollY;
+  let last, stride = 0, side = 1, touching = false;
   const layer = document.createElement("div");
   layer.className = "cursor-trail";
   layer.setAttribute("aria-hidden","true");
@@ -42,8 +42,10 @@
     if (layer.childElementCount >= 9) layer.firstChild.remove();
     side *= -1;
     const night = document.documentElement.classList.contains("night");
-    const print = svg("svg",{viewBox:"-12 -21 24 42",width:16,height:28});
-    print.style.cssText = `position:absolute;left:${x-8}px;top:${y-14}px;color:var(${night?"--accent":"--brand"});--rim:var(--paper);opacity:.72;transform:rotate(${degrees}deg) translateX(${side*8}px) scaleX(${side})`;
+    const width = touching ? 8 : 16;
+    const height = touching ? 14 : 28;
+    const print = svg("svg",{viewBox:"-12 -21 24 42",width,height});
+    print.style.cssText = `position:absolute;left:${x-width/2}px;top:${y-height/2}px;color:var(${night?"--accent":"--brand"});--rim:var(--paper);opacity:.72;transform:rotate(${degrees}deg) translateX(${side*width/2}px) scaleX(${side})`;
     print.append(boot.cloneNode(true));
     layer.append(print);
     if (!print.animate || reduced.matches) {
@@ -68,7 +70,6 @@
       stride=(stride+dist)%64;
     }
     last={x,y,t:now};
-    lastInput=now;
   }
   addEventListener("pointermove",e=>{
     if (e.pointerType!=="touch" && !touching && !reduced.matches) walk(e);
@@ -103,18 +104,7 @@
     const delta=y-(page?previousY:positions.get(event.target)??0);
     if (page) previousY=y;
     else positions.set(event.target,y);
-    if (!delta) return;
-    if (direction!==Math.sign(delta)) { lane=0; travel=0; }
-    direction=Math.sign(delta);
-    if (reduced.matches || touching || performance.now()-lastInput<90) return;
-    travel+=Math.abs(delta);
-    const count=Math.min(2,Math.floor(travel/80));
-    travel%=80;
-    const slots=Math.max(2,Math.floor(innerHeight*.58/54));
-    for(let i=0;i<count;i++){
-      const offset=innerHeight*.22+54*(lane++%slots);
-      stamp(innerWidth-24,direction>0?offset:innerHeight-offset,direction>0?180:0);
-    }
+    if (delta) direction=Math.sign(delta);
   },opts);
 
   if (!("IntersectionObserver" in window) || !Element.prototype.animate) return;
