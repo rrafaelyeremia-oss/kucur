@@ -15,6 +15,8 @@
   <script src="assets/pos.js" defer></script>
   <script src="assets/kurva.js" defer></script>
   <script src="assets/pendaki.js" defer></script>
+  <link rel="stylesheet" href="assets/cetak.css">
+  <script src="assets/cetak.js" defer></script>
   <script src="assets/beranda.js" defer></script>
 </head>
 <body>
@@ -85,17 +87,18 @@
     <section id="profil" class="tint">
       <div class="wrap block">
         <div class="section-head reveal">
-          <div><p class="eyebrow">Basecamp Kucur &mdash; Puncak Buthak</p><h2>Profil jalur</h2></div>
+          <div><p class="eyebrow">Basecamp Kucur &mdash; Puncak Buthak</p><h2>Profil elevasi</h2></div>
           <div class="switch" aria-label="Tampilan profil" role="group">
             <button aria-pressed="true" aria-controls="elevation">Elevasi</button>
             <button aria-pressed="false" aria-controls="distances">Jarak antarpos</button>
           </div>
         </div>
         <div class="profile-box">
+          <div class="profile-tools"><b>12,24 km · 12 titik</b><button class="btn outline" id="printProfile">Cetak profil</button></div>
           <div id="elevation">
             <div class="readings">
               <output id="sample"></output>
-              <a class="plain-link" href="profil-acuan-buthak.pdf" download><i data-icon="download"></i>Unduh PDF</a>
+              <a class="plain-link" href="profil-acuan-buthak.pdf?v=2" download><i data-icon="download"></i>Unduh PDF</a>
             </div>
             <div class="plot">
               <svg id="profile" role="img" aria-label="Profil elevasi sepanjang 12,24 km dari Basecamp Kucur ke Puncak Buthak, 2.868 mdpl"></svg>
@@ -111,7 +114,7 @@
             </table>
             <div class="readings">
               <a class="plain-link" id="stopsCsv" download="titik-acuan-buthak.csv"><i data-icon="download"></i>Unduh CSV</a>
-              <a class="plain-link" href="profil-acuan-buthak.pdf" download><i data-icon="download"></i>Unduh PDF</a>
+              <a class="plain-link" href="profil-acuan-buthak.pdf?v=2" download><i data-icon="download"></i>Unduh PDF</a>
             </div>
           </div>
         </div>

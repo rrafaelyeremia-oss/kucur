@@ -1,0 +1,42 @@
+#printSheet { display:none }
+@page { size:A4 portrait; margin:14mm 15mm }
+@media print {
+  html:has(#printSheet:not(:empty)),body:has(#printSheet:not(:empty)) {
+    display:block!important; position:static!important; height:auto!important; overflow:visible!important;
+    color-scheme:light; background:white!important; margin:0!important; padding:0!important;
+  }
+  body:has(#printSheet:not(:empty)) > :not(#printSheet) { display:none!important }
+  #printSheet:not(:empty) {
+    display:block; color:#192c3d; background:white; font:10pt/1.4 Arial,sans-serif;
+    --ink:#192c3d; --line:#c9c8c1; --muted:#33495a; --soft:white; --surface:white;
+    print-color-adjust:exact; -webkit-print-color-adjust:exact;
+  }
+  #printSheet .sheetHead,.paperBar,.sheetFoot { display:flex; align-items:center; gap:3mm; justify-content:space-between }
+  #printSheet .sheetHead { border-bottom:2pt solid #9a501d; padding-bottom:3mm; margin-bottom:5mm }
+  #printSheet .sheetHead img { width:18mm; height:18mm; object-fit:contain }
+  #printSheet .sheetHead b,.reference { color:#814019; font:bold 8.5pt/1.6 Arial,sans-serif; letter-spacing:.06em }
+  #printSheet h1 { color:#192c3d; font:500 20pt/1.3 var(--display); margin:0; padding:0; letter-spacing:0; text-transform:none; white-space:normal }
+  #printSheet .reference { margin-left:auto; text-align:right; max-width:35%; overflow-wrap:anywhere }
+  #printSheet .reference strong { font:700 11pt Consolas,monospace; color:#192c3d; letter-spacing:0 }
+  #printSheet h2,.paperBar b { color:#84411d; font:500 13pt/1.3 var(--display); margin:0; letter-spacing:.015em }
+  #printSheet h2 { margin:4mm 0 1mm; break-after:avoid }
+  .paperGrid { display:grid; grid-template-columns:1fr 1fr; column-gap:6mm; margin:0; font-size:9.5pt }
+  .paperGrid div { display:grid; grid-template-columns:28mm 1fr; gap:2mm; border-bottom:.6pt solid #d2d6d5; padding:1.35mm 0; break-inside:avoid }
+  .paperGrid dt { color:#435363 }
+  .paperGrid dd { margin:0; font-weight:bold; overflow-wrap:anywhere }
+  .paperGraph,.paperEnd,.sheetFoot { break-inside:avoid }
+  .qrPrint { display:flex; align-items:center; gap:8mm; break-inside:avoid }
+  .qrPrint img { width:36mm; height:36mm; image-rendering:pixelated }
+  .paperGraph { margin:4mm 0 3mm }
+  .paperBar { margin-bottom:1mm }
+  .paperBar span { font-weight:bold }
+  .paperGraph svg { display:block; width:100%; height:auto; font:13px Arial,sans-serif; fill:#263746 }
+  #printSheet table { border-collapse:collapse; width:100%; font-size:10pt; margin:5mm 0; white-space:normal }
+  #printSheet :is(th,td) { padding:2.2mm 1.2mm; text-align:right; border-bottom:.6pt solid #c5cdcd; color:#192c3d; font-size:inherit }
+  #printSheet th { background:#f4ebd8; font-weight:bold }
+  #printSheet :is(th,td):first-child { text-align:left; font-weight:bold }
+  #printSheet p { color:#384756; font-size:9.5pt; margin:2mm 0 }
+  .signLine { display:grid; grid-template-columns:1fr 1fr; gap:20mm; margin:4mm 6mm 0; text-align:center }
+  .signLine strong { display:block; border-top:1px solid #78838b; padding-top:1mm; margin-top:16mm; font-size:9pt; overflow-wrap:anywhere }
+  .sheetFoot { border-top:1pt solid #9a501d; padding-top:3mm; margin-top:5mm; font-size:9pt }
+}

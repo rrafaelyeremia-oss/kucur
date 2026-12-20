@@ -71,6 +71,11 @@ h1 em { color:#c2d6ee; font:400 .74em/1.15 var(--display); letter-spacing:.05em 
   .hero,.intro :is(.eyebrow,em,p) { transition:color .6s }
 }
 
+.profile-tools { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; padding-bottom:14px; margin-bottom:15px; border-bottom:1px solid var(--line) }
+.profile-tools .btn { min-height:40px; font-size:.86rem }
+.profile-tools b { font-size:.92rem }
+@media(max-width:500px) { .profile-tools b { max-width:48%; font-size:.8rem } .profile-tools .btn { padding-inline:12px } }
+
 #navbar:not(.scrolled):not(.open) { background:transparent; border-bottom:0 }
 .hero,.foothills { --ridge:#33251e; --hill:#a45e32; --mist:#e29f54 }
 .night :is(.hero,.foothills) { --ridge:#080c13; --hill:#0e192a; --mist:#132238 }

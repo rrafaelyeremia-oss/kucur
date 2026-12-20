@@ -122,14 +122,25 @@
     }).join("");
     chart.innerHTML = `
       <defs><linearGradient id="slope" x1="0" y1="0" x2="0" y2="1">
-        <stop stop-color="#799ac1" stop-opacity=".6"/><stop offset="1" stop-color="#6687ae" stop-opacity=".08"/>
+        <stop stop-color="var(--accent)" stop-opacity=".6"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".08"/>
       </linearGradient></defs>
       ${grid}${labels}
       <polygon fill="url(#slope)" points="48,${height-32} ${polyline} ${width-10},${height-32}"/>
-      <polyline points="${polyline}" fill="none" stroke="#638ab9" stroke-width="2" stroke-linejoin="round"/>
+      <polyline points="${polyline}" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linejoin="round"/>
       ${posts.map(p => `<circle r="4.5" fill="var(--ink)" stroke="var(--surface)" stroke-width="2" cx="${x(p.distance)}" cy="${y(p.elevation)}"><title>${p.name} · ${num(p.elevation)} mdpl</title></circle>`).join("")}
       <path id="markerLine" stroke="var(--orange)" stroke-width="1.5" stroke-dasharray="5 4"/>
       <circle id="marker" r="6" fill="var(--orange)" stroke="var(--surface)" stroke-width="2"/>`;
+    if (width>=630) {
+      for (const p of posts.filter(p=>/^(Basecamp|Pos [1-5]|Puncak)$/.test(p.key))) {
+        const label=document.createElementNS("http://www.w3.org/2000/svg","text");
+        label.setAttribute("x",x(p.distance));
+        label.setAttribute("y",Math.max(13,y(p.elevation)-13));
+        label.setAttribute("text-anchor",p===posts[0]?"start":p===posts.at(-1)?"end":"middle");
+        label.setAttribute("fill","var(--ink)");
+        label.textContent=p.key;
+        chart.append(label);
+      }
+    }
     readSample();
   }
   function readSample() {
