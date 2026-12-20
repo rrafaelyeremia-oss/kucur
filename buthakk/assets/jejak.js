@@ -63,6 +63,7 @@
   },opts);
   addEventListener("touchstart",e=>{
     reset();
+    if (e.target.closest?.("button,input,label,select,textarea,a")) return;
     touching=true;
     if (e.touches.length===1) walk(e.touches[0]);
   },opts);
