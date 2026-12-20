@@ -12,6 +12,8 @@ header .sop { min-height:42px }
   filter:blur(12px);
   opacity:.44;
 }
+
+#credit.compact { font:600 18px/1 system-ui; padding:6px 9px }
 #drawer, #popup { width:var(--side); position:relative; z-index:2; background:var(--surface); overflow:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent }
 #drawer { display:flex; flex-direction:column; overflow:hidden }
 .tabs { display:flex; gap:2px; padding:10px 12px; border-bottom:1px solid var(--line) }

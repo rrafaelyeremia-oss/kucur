@@ -38,7 +38,7 @@ a, button, summary { -webkit-tap-highlight-color:transparent; touch-action:manip
 .outline { border:1px solid var(--line); background:var(--surface) }
 .brand { gap:10px; font:700 1.6rem/1 var(--display); letter-spacing:.005em; white-space:nowrap }
 .brand-logo { display:flex; flex:none; overflow:hidden }
-:root:not(.night) .brand-logo { mix-blend-mode:multiply }
+:root:not(.night) .brand-logo img { mix-blend-mode:multiply }
 #navbar:not(.scrolled):not(.open) { background:var(--paper); border-bottom:1px solid var(--line) }
 .brand-logo img { object-fit:contain; transform:scale(2) translateY(6%) }
 .night .brand-logo img { transform:scale(1.3) translateY(-2.5%) }
@@ -59,7 +59,16 @@ dialog h3 { font:700 1.4rem var(--display); margin:24px 0 10px }
 dialog ul { padding-left:1.2rem }
 dialog li { margin:10px 0 }
 dialog strong { color:var(--orange) }
-dialog form { position:absolute; top:12px; right:12px }
+dialog form { position:sticky; top:0; height:0; display:flex; justify-content:flex-end; z-index:2 }
+dialog form button { background:var(--soft) }
+#sopModal { max-height:88dvh; overscroll-behavior:contain }
+.faq ul { padding:0 0 16px 20px; margin:0; color:var(--muted); font-size:.95rem }
+.faq li+li { margin-top:8px }
+nav.basecamp-links { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 20px; margin:12px auto; font-size:.88rem; font-weight:650; color:var(--orange) }
+.basecamp-links a { padding:10px 0; text-decoration:underline; text-underline-offset:4px }
+footer.wrap { flex-wrap:wrap }
+footer .basecamp-links { width:100%; padding:10px 4%; border-top:1px solid var(--line) }
+@media print { .basecamp-links { display:none!important } }
 @keyframes appear { from { opacity:0; transform:translateY(12px) } }
 @media(hover:hover) {
   .btn:hover { transform:translateY(-2px); box-shadow:0 5px 18px #17293c26 }

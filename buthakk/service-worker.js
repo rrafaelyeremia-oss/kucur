@@ -1,6 +1,6 @@
 "use strict";
 
-const SHELL_CACHE = "buthak-navigator-shell-v34";
+const SHELL_CACHE = "buthak-navigator-shell-v35";
 const root = new URL("./", self.registration.scope);
 const mapPage = new URL("buthak-hirarc-gis.html", root);
 const files = [

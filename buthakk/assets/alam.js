@@ -35,6 +35,12 @@
   const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true" class="icon">' + icons[name] + '</svg>';
   document.querySelectorAll("[data-icon]").forEach(el => el.outerHTML = icon(el.dataset.icon));
 
+  // Clip white pixels only when rendering the supplied MWL bitmap.
+  document.body.insertAdjacentHTML("afterbegin", `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="mwlAlpha" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 -5 -5 1 14"/>
+    </filter>
+  </svg>`);
   const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -49,6 +55,7 @@
       const name = brand.querySelector("[data-brand-name]");
       if (image) {
         image.src = logo;
+        image.style.filter = night ? "" : "url(#mwlAlpha)";
         image.alt = "";
       }
       if (name) name.textContent = night ? name.dataset.night : name.dataset.day;
@@ -119,6 +126,48 @@
     };
   }
 
+  const contacts = `<nav class="basecamp-links" aria-label="Kontak Basecamp Kelor">
+    <a href="https://wa.me/6285647441450" target="_blank" rel="noopener noreferrer">WhatsApp · +62 856-4744-1450</a>
+    <a href="https://www.instagram.com/basecamp_buthak_kucur/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.tiktok.com/@basecampbuthakkucur" target="_blank" rel="noopener noreferrer">TikTok</a>
+  </nav>`;
+  document.querySelector("footer")?.insertAdjacentHTML("beforeend",contacts);
+
+  // Both views use the same rules supplied by Basecamp Kelor.
+  const rules = [
+    ["Jam keberangkatan dan batas turun",[
+      "Berkemah (camp) boleh berangkat pukul <strong>00.00–15.00 WIB</strong>.",
+      "Pulang hari (tektok) boleh berangkat pukul <strong>00.00–03.00 WIB</strong>. Paling lambat pukul <strong>12.00 WIB</strong>, mulai turun dari posisi mana pun, termasuk bila belum mencapai puncak."
+    ]],
+    ["Pendaftaran dan perizinan",[
+      "Daftar di basecamp atau pos registrasi sebelum mendaki. Jika mendaftar online, tunjukkan kode pengajuan kepada petugas.",
+      "Tunjukkan KTP, SIM, atau kartu pelajar dan bawa surat keterangan sehat.",
+      "Usia minimal 17 tahun. Pendaki di bawah 17 tahun wajib membawa surat izin orang tua.",
+      "Rombongan minimal dua orang. Pendaki solo wajib menunjukkan riwayat pendakian yang cukup dan memperoleh izin petugas basecamp."
+    ]],
+    ["Perlengkapan wajib",[
+      "Pasang GPX atau peta luring yang tersedia di basecamp sebelum berangkat.",
+      "Bawa tenda dan flysheet, kantong tidur atau matras, jaket hangat, serta jas hujan.",
+      "Siapkan headlamp atau senter dengan baterai cadangan, P3K pribadi, dan kantong sampah pribadi.",
+      "Bawa logistik dan air minum yang cukup. Pendaki tektok juga wajib membawa makanan berat."
+    ]],
+    ["Kondisi fisik dan keselamatan",[
+      "Sesuai ketentuan basecamp, pendaki tidak memiliki riwayat penyakit berat seperti asma akut, penyakit jantung, atau epilepsi.",
+      "Lakukan pemanasan sebelum berangkat. Jangan memaksakan diri melanjutkan perjalanan bila kondisi fisik tidak memungkinkan.",
+      "Ikuti jalur resmi dan jangan tinggalkan anggota rombongan. Jika terjadi hujan lebat, badai, atau kabut tebal, segera turun melalui jalur yang aman. Ketentuan ini juga berlaku untuk tektok."
+    ]],
+    ["Larangan dan kebersihan",[
+      "Dilarang membawa minuman keras atau narkoba, memutar musik terlalu keras, dan membuat api unggun.",
+      "Pendakian lintas jalur dilarang. Jangan berkemah sendirian tanpa memberi tahu petugas.",
+      "Dilarang mendirikan tenda di Pos 5. Area ini terbuka dan rawan badai.",
+      "Jaga kebersihan. Jangan membuang sampah sembarangan. Bawa kembali seluruh sampah dan kemasan."
+    ]]
+  ];
+  const list = items => "<ul>" + items.map(item=>"<li>"+item+"</li>").join("") + "</ul>";
+  const emergency = `<p>Hubungi <a href="tel:+6285647441450"><strong>Basecamp Kelor · +62 856-4744-1450</strong></a>. Sampaikan lokasi atau pos terdekat, jumlah anggota, kondisi rombongan, dan bantuan yang diperlukan.</p>`;
+  document.querySelector(".faq")?.insertAdjacentHTML("afterbegin",
+    rules.map(([title,items])=>`<details name="guide"><summary>${title}</summary>${list(items)}</details>`).join("")+
+    `<details name="guide"><summary>Kontak darurat</summary>${emergency}</details>`);
   const dialog = document.createElement("dialog");
   dialog.id = "sopModal";
   dialog.setAttribute("aria-labelledby", "sopTitle");
@@ -126,22 +175,17 @@
     <form method="dialog"><button class="icon-btn" aria-label="Tutup panduan">${icon("close")}</button></form>
     <p class="eyebrow">Buthak via Kucur</p>
     <h2 id="sopTitle">SOP &amp; Darurat</h2>
-    <ul>
-      <li>Periksa cuaca, kondisi fisik, air minum, penerangan, dan perlengkapan sebelum berangkat.</li>
-      <li>Ikuti jalur dan hindari jalan pintas di area jurang atau percabangan.</li>
-      <li>Di atas Pos 3, utamakan langkah turun yang stabil dan jangan berjalan sendiri.</li>
-      <li>Pos 5 adalah area terbuka rawan badai. <strong>Dilarang mendirikan tenda di Pos 5.</strong></li>
-    </ul>
     <h3>Dalam keadaan darurat</h3>
-    <p>Kembali ke pos terdekat bila aman. Hubungi pengelola atau Basecamp Kucur melalui kontak resmi yang tersedia di lapangan. Jangan meninggalkan anggota kelompok.</p>
-    <p class="note">Panduan dari data proyek. Periksa kondisi aktual dan ketentuan terbaru dengan pengelola sebelum pendakian.</p>`;
+    ${emergency}${contacts}
+    ${rules.map(([title,items])=>`<h3>${title}</h3>${list(items)}`).join("")}
+    <p class="note">Sumber aturan pendakian · Basecamp Kelor, Buthak via Kucur. Konfirmasikan kondisi dan izin keberangkatan kepada petugas.</p>`;
   document.body.append(dialog);
   dialog.onclick = event => {
     if (event.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
   };
-  document.querySelectorAll("[data-sop]").forEach(btn => btn.onclick = () => dialog.showModal());
+  document.querySelectorAll("[data-sop]").forEach(btn => btn.onclick = () => { dialog.showModal(); dialog.scrollTop=0; });
 
 
   const num = (value, digits = 0) => Number(value).toLocaleString("id-ID", {

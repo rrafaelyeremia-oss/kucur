@@ -99,6 +99,12 @@ footer .plain-link { font-size:.85rem }
   .metrics dt { font-size:.8rem }
   .metrics dd { font-size:2rem }
 }
+
+.payment-qr { background:white; color:#151515; padding:18px; border-radius:16px; font-size:.85rem }
+.payment-qr strong { display:block; font-size:1.1rem }
+.payment-qr #scanTotal { margin-top:10px }
+.payment-qr figcaption { color:#414141 }
+#shareStatus { overflow-wrap:anywhere }
 #records { margin:16px 0 }
 #records details { border-top:1px solid var(--line) }
 #records summary { padding:20px 2px; display:grid; grid-template-columns:1fr 1fr .6fr 1fr 24px; align-items:center; gap:10px; overflow-wrap:anywhere; font-size:.94rem; list-style:none }

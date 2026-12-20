@@ -169,8 +169,9 @@
     ctx.restore();
   }
   function draw(seconds) {
-    const x=((seconds*52+437)%908)-80;
-    const phase=(x+96)%stride/stride;
+    const distance=seconds*52+357;
+    const x=mobile.matches ? 357+36*Math.sin(seconds*.34) : (distance+80)%908-80;
+    const phase=distance%stride/stride;
     const left=foot(x,phase),right=foot(x,(phase+.5)%1);
     const y=Math.min(ground(x)-85+3*Math.cos(phase*Math.PI*4),left[1]-80,right[1]-80);
     ctx.drawImage(sky,0,470,736,570,0,470,736,570);
@@ -202,6 +203,7 @@
     limb(handX-2,handY-9,handX+1,handY+4,4,3.5);
   }
 
+  const mobile=matchMedia("(max-width:760px)");
   const walking=!!canvas.closest(".hero");
   let visible=true,ready=false,frame=0,elapsed=0,last=0;
   function tick(now) {

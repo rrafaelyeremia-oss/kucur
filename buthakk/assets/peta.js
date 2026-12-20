@@ -4,6 +4,19 @@
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   const { num, icon, setNight } = window.ruang;
+  const credit = $("#credit");
+  if ("IntersectionObserver" in window) {
+    let timer;
+    new IntersectionObserver(([entry],observer)=>{
+      clearTimeout(timer);
+      if (!entry.isIntersecting) return;
+      timer=setTimeout(()=>{
+        observer.disconnect();
+        credit.textContent="ⓘ";
+        credit.classList.add("compact");
+      },5000);
+    }).observe(credit);
+  }
   const canvas = $("#map");
   const ctx = canvas.getContext("2d");
   const small = matchMedia("(max-width:790px)");
@@ -309,7 +322,7 @@
       ["Elevasi", elevation + " mdpl"],
       ["Kemiringan",num(p.slope_pct,1) + "% · " + classify(p,"slope")[0]],
       ["Lebar / jurang",num(p.lebar_m,2) + " m · " + p.jurang],
-      ["Cabang OSM",branches(segment) + " jalur"],
+      ["Percabangan jalur",branches(segment) + " jalur"],
       ["NDVI",num(p.ndvi_val,2) + " · " + classify(p,"ndvi")[0]],
       ["Tutupan",p.landcover],["Hujan",p.hujan_kls]
     ];
@@ -344,7 +357,7 @@
       <span class="risk">${dot(classify(p,"risk")[1])} Risiko ${esc(p.risiko_kls)} · ${num(p.skor_hirarc)}/25</span>
       <h3>Bahaya utama</h3><p>${esc(p.bahaya_utama)}</p>
       <dl>${metrics.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <p class="note">Skor risiko masih berdasarkan data awal. Pastikan kondisi jalur dengan pengelola. Cabang OSM dihitung dari ujung jalan dalam radius 30 m dari jalur OSM 3D.</p>
+      <p class="note">Jalur Buthak via Kucur · Hasil survei 2026. Konfirmasikan kondisi terbaru kepada petugas basecamp.</p>
       <button class="btn primary" id="overview">Lihat seluruh jalur</button>`;
     $("#popup").hidden = false;
     $("#popup").scrollTop = 0;

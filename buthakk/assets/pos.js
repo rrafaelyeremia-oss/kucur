@@ -5,7 +5,7 @@ window.buthakPlaces = new Map([
     story:"Dulu, tempat ini menjadi batas antara kebun dan lahan pertanian warga dengan kawasan hutan."}],
   ["Pos 2 Bayangan", {title:"Pos 2 Bayangan", photo:"bayangan-2.jpg", extra:true}],
   ["Pos 2", {title:"Pos 2 – Kuburan Perawan", photo:"pos-2.png",
-    story:"Menurut cerita dari basecamp, pada akhir 1990-an seorang siswi SMA ditemukan meninggal di sini, masih mengenakan seragam. Identitasnya tidak diketahui. Ia kemudian dimakamkan di tempat ini."}],
+    story:"Menurut cerita warga setempat, pada 1990-an, seorang siswi SMA ditemukan meninggal di sini, masih mengenakan seragam. Identitasnya tidak diketahui. Ia kemudian dimakamkan di tempat ini."}],
   ["Pos 3", {title:"Pos 3 – Gunung Malang", photo:"pos-3.jpg",
     story:"Nama Gunung Malang berasal dari posisi gunung yang malang, atau melintang."}],
   ["Pos Bayangan 4", {title:"Pos 4 Bayangan", photo:"bayangan-4.jpg", extra:true}],
