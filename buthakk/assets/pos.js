@@ -1,5 +1,5 @@
 window.buthakPlaces = new Map([
-  ["Basecamp", {title:"Basecamp Kelor / Kucur", photo:"basecamp.jpg", story:"Energi Liar Oase Rimba"}],
+  ["Basecamp", {title:"Basecamp Kucur", photo:"basecamp.jpg", story:"Energi Liar Oase Rimba"}],
   ["Pintu Rimba", {title:"Pintu Rimba", photo:"pintu-rimba.jpg", extra:true}],
   ["Pos 1", {title:"Pos 1 – Gantasan", photo:"pos-1.webp",
     story:"Dulu, tempat ini menjadi batas antara kebun dan lahan pertanian warga dengan kawasan hutan."}],

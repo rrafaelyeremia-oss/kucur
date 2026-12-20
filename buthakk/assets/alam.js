@@ -49,7 +49,7 @@
     const logo = night ? "assets/basecamp-kelor.png" : "assets/mwl.png";
     const favicon = document.querySelector('link[rel="icon"]');
     if (favicon) favicon.href = logo;
-    document.title = document.title.replace(/ · (MWL|Basecamp Kelor)$/, night ? " · Basecamp Kelor" : " · MWL");
+    document.title = document.title.replace(/ · (MWL|Basecamp Kucur)$/, night ? " · Basecamp Kucur" : " · MWL");
     document.querySelectorAll(".brand").forEach(brand => {
       const image = brand.querySelector("img");
       const name = brand.querySelector("[data-brand-name]");
@@ -126,7 +126,7 @@
     };
   }
 
-  const contacts = `<nav class="basecamp-links" aria-label="Kontak Basecamp Kelor">
+  const contacts = `<nav class="basecamp-links" aria-label="Kontak Basecamp Kucur">
     <a href="https://maps.app.goo.gl/aBUNSukccNX9dERP9?g_st=ic" target="_blank" rel="noopener noreferrer">Lokasi basecamp di Google Maps</a>
     <a href="https://wa.me/6285647441450" target="_blank" rel="noopener noreferrer">WhatsApp · +62 856-4744-1450</a>
     <a href="https://www.instagram.com/basecamp_buthak_kucur/" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -134,7 +134,7 @@
   </nav>`;
   document.querySelector("footer")?.insertAdjacentHTML("beforeend",contacts);
 
-  // Both views use the same rules supplied by Basecamp Kelor.
+  // Both views use the same rules supplied by Basecamp Kucur.
   const rules = [
     ["Jam keberangkatan dan batas turun",[
       "Berkemah (camp) boleh berangkat pukul <strong>00.00–15.00 WIB</strong>.",
@@ -165,7 +165,7 @@
     ]]
   ];
   const list = items => "<ul>" + items.map(item=>"<li>"+item+"</li>").join("") + "</ul>";
-  const emergency = `<p>Hubungi <a href="tel:+6285647441450"><strong>Basecamp Kelor · +62 856-4744-1450</strong></a>. Sampaikan lokasi atau pos terdekat, jumlah anggota, kondisi rombongan, dan bantuan yang diperlukan.</p>`;
+  const emergency = `<p>Hubungi <a href="tel:+6285647441450"><strong>Basecamp Kucur · +62 856-4744-1450</strong></a>. Sampaikan lokasi atau pos terdekat, jumlah anggota, kondisi rombongan, dan bantuan yang diperlukan.</p>`;
   document.querySelector(".faq")?.insertAdjacentHTML("afterbegin",
     rules.map(([title,items])=>`<details name="guide"><summary>${title}</summary>${list(items)}</details>`).join("")+
     `<details name="guide"><summary>Kontak darurat</summary>${emergency}</details>`);
@@ -179,7 +179,7 @@
     <h3>Dalam keadaan darurat</h3>
     ${emergency}${contacts}
     ${rules.map(([title,items])=>`<h3>${title}</h3>${list(items)}`).join("")}
-    <p class="note">Sumber aturan pendakian · Basecamp Kelor, Buthak via Kucur. Konfirmasikan kondisi dan izin keberangkatan kepada petugas.</p>`;
+    <p class="note">Sumber aturan pendakian · Basecamp Kucur, Buthak via Kucur. Konfirmasikan kondisi dan izin keberangkatan kepada petugas.</p>`;
   document.body.append(dialog);
   dialog.onclick = event => {
     if (event.target !== dialog) return;

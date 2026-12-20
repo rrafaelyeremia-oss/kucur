@@ -100,6 +100,9 @@ footer .plain-link { font-size:.85rem }
   .metrics dd { font-size:2rem }
 }
 
+#onlineResult .form-actions { flex-wrap:wrap; justify-content:center; gap:10px }
+#amountMessage { text-align:center; overflow-wrap:anywhere }
+
 .payment-qr { background:white; color:#151515; padding:18px; border-radius:16px; font-size:.85rem }
 .payment-qr strong { display:block; font-size:1.1rem }
 .payment-qr #scanTotal { margin-top:10px }
