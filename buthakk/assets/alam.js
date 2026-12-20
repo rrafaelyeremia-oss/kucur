@@ -127,6 +127,7 @@
   }
 
   const contacts = `<nav class="basecamp-links" aria-label="Kontak Basecamp Kelor">
+    <a href="https://maps.app.goo.gl/aBUNSukccNX9dERP9?g_st=ic" target="_blank" rel="noopener noreferrer">Lokasi basecamp di Google Maps</a>
     <a href="https://wa.me/6285647441450" target="_blank" rel="noopener noreferrer">WhatsApp · +62 856-4744-1450</a>
     <a href="https://www.instagram.com/basecamp_buthak_kucur/" target="_blank" rel="noopener noreferrer">Instagram</a>
     <a href="https://www.tiktok.com/@basecampbuthakkucur" target="_blank" rel="noopener noreferrer">TikTok</a>
